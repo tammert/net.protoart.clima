@@ -24,6 +24,12 @@ export function boolToOnOff(value: boolean): string {
     return value ? "on" : "off";
 }
 
+// tinp names which temperature input the unit controls against: 'internal' is its own sensor,
+// 'wireless'/'external' (and any future non-internal kind) mean an outside sensor drives it.
+export function tinpIsExternal(tinp: unknown): boolean {
+    return typeof tinp === 'string' && tinp.length > 0 && tinp !== 'internal';
+}
+
 // A driver claims a discovered model like `HW_MHI_XY_ATA_WIFI` by its word prefix;
 // MHI must exclude MHI_XY models - they belong to their own driver. Air-to-air (ATA) only.
 const MODEL_CLAIMS: { [brand: string]: { prefix: string; not?: string[] } } = {

@@ -91,5 +91,8 @@
   },
   "0.12.2": {
     "en": "Fixed: LG pipe middle temperature sensor now works on live firmware"
+  },
+  "0.13.0": {
+    "en": "Added Control temperature (what your AC controls against) and External sensor status for all brands, with flow cards"
   }
 }

@@ -1,6 +1,16 @@
 {
   "triggers": [
     {
+      "id": "mhi_xy_tinp_external_true",
+      "title": {"en": "External sensor turned on"},
+      "titleFormatted": {"en": "External sensor turned on"}
+    },
+    {
+      "id": "mhi_xy_tinp_external_false",
+      "title": {"en": "External sensor turned off"},
+      "titleFormatted": {"en": "External sensor turned off"}
+    },
+    {
       "id": "mhi_xy_operating_mode_changed",
       "title": {"en": "Operating mode has changed"},
       "titleFormatted": {"en": "Operating mode has changed to [[mhi_xy_operating_mode]]"},
@@ -62,6 +72,11 @@
     }
   ],
   "conditions": [
+    {
+      "id": "mhi_xy_tinp_external_is",
+      "title": {"en": "External sensor is on"},
+      "titleFormatted": {"en": "External sensor !{{is|is not}} on"}
+    },
     {
       "id": "mhi_xy_operating_mode_is",
       "title": {"en": "Operating mode is"},
