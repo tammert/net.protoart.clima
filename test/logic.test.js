@@ -2,7 +2,7 @@
 // Run with `npm test` (compiles TypeScript to .homeybuild first).
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { toBoolean, modelMatchesBrand } = require('../.homeybuild/lib/utils.js');
+const { tinpIsExternal, toBoolean, modelMatchesBrand } = require('../.homeybuild/lib/utils.js');
 const ApiClient = require('../.homeybuild/lib/apiClient.js').default;
 
 test('toBoolean accepts only the documented truthy values', () => {
@@ -11,6 +11,15 @@ test('toBoolean accepts only the documented truthy values', () => {
     }
     for (const falsy of [false, 'off', '0', 0, '', null, undefined]) {
         assert.strictEqual(toBoolean(falsy), false, `${JSON.stringify(falsy)} should be false`);
+    }
+});
+
+test('tinpIsExternal: only a missing or internal input reads as not-external', () => {
+    for (const external of ['wireless', 'external', 'hardwired']) {
+        assert.strictEqual(tinpIsExternal(external), true, `${external} should be external`);
+    }
+    for (const notExternal of ['internal', '', undefined, null]) {
+        assert.strictEqual(tinpIsExternal(notExternal), false, `${JSON.stringify(notExternal)} should not be external`);
     }
 });
 

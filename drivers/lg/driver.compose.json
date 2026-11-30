@@ -19,7 +19,7 @@
     "measure_temperature",
     "measure_temperature.pipe_mid",
     "measure_temperature.indoor",
-    "lg_temperature_input",
+    "tinp_external",
     "measure_battery",
     "measure_humidity"
   ],

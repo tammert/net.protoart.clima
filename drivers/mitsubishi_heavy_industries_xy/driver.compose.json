@@ -9,6 +9,7 @@
     "mhi_xy_vane_mode",
     "target_temperature",
     "measure_temperature",
+    "tinp_external",
     "measure_battery",
     "measure_humidity"
   ],

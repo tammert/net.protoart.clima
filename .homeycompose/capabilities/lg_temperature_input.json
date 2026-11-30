@@ -1,8 +1,0 @@
-{
-  "type": "string",
-  "title": {"en": "Temperature input"},
-  "uiComponent": "sensor",
-  "getable": true,
-  "setable": false,
-  "icon": "/assets/temperature_input.svg"
-}
