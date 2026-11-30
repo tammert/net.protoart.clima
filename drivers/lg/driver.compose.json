@@ -18,7 +18,7 @@
     "target_temperature",
     "measure_temperature",
     "measure_temperature.pipe_mid",
-    "measure_temperature.indoor",
+    "measure_temperature.control",
     "tinp_external",
     "measure_battery",
     "measure_humidity"
@@ -60,8 +60,8 @@
       "title": {"en": "Pipe middle temperature"},
       "step": 0.1
     },
-    "measure_temperature.indoor": {
-      "title": {"en": "AC control temperature"},
+    "measure_temperature.control": {
+      "title": {"en": "Control temperature"},
       "step": 0.1
     }
   },
