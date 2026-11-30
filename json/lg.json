@@ -1,4 +1,39 @@
 {
+  "heatpump": {
+    "power": "on",
+    "set_temperature": 20.5,
+    "actual_temperature": 20.1,
+    "tinp": "external",
+    "oper": true,
+    "fan": "high",
+    "vane1": "6",
+    "vane2": "default",
+    "vane3": "default",
+    "vane4": "default",
+    "hswing": "on",
+    "vswing": "off",
+    "energy_saving": "off",
+    "purifier": "off",
+    "autodry": "off",
+    "humidifier": false,
+    "swirl": false,
+    "dred": 0,
+    "op": {
+      "modelou": 0,
+      "modeliu": 0,
+      "capacity": 0,
+      "tpipein": 0,
+      "tpipeout": 0,
+      "tpipemid": 39,
+      "oilchgw": false,
+      "defrost": false,
+      "preheat": false,
+      "error_code": 0,
+      "iufanhrsrun": 0,
+      "iuhrsrun": 0
+    },
+    "mode": "heat"
+  },
   "mqtt": {
     "ena": false,
     "user": "factory",
@@ -6,11 +41,14 @@
     "broker": "mqtt://homeassistant.local",
     "con": false,
     "sts": "-",
-    "ha_auto_disc": true,
-    "pub_sys_data": true
+    "ha_auto_disc": false,
+    "pub_sys_data": false,
+    "output_format": "homey",
+    "ha_base_topic": "Homey"
   },
   "http": {
-    "host": "heatpump"
+    "host": "heatpump",
+    "pwd": false
   },
   "wifi": {
     "ssid": "wifi SSID",
@@ -19,74 +57,48 @@
     "ip": "192.168.178.168"
   },
   "fw": {
-    "curr": "3.1.20",
-    "last": "3.1.20",
-    "upd": true,
-    "model": "LG_CNREMO_ATA_WIFI"
+    "curr": "3.6.5",
+    "last": "3.6.5",
+    "upd": true
   },
   "sys": {
     "frname": "Living room",
-    "name": "HVAC_380790",
-    "id": "158360690281780",
-    "sts": 3,
-    "hw": "HW_LG_CNREMO_ATA_WIFI_V1_0",
-    "bl": "V0.8",
-    "stsled": true,
-    "dbg": true,
+    "name": "HVAC_380764",
+    "id": "109982178659636",
+    "hw": "LG_CNREMO_ATA_WIFI_V1_0",
+    "bl": "0.9",
+    "cloud": true,
+    "concloud": true,
+    "up": 57298,
+    "stsled": false,
     "lang": "ENG",
     "conhp": true,
     "conext": false,
-    "scale": "C",
-    "up": 62617
+    "scale": "C"
   },
-  "heatpump": {
-    "heatmin": 16,
-    "heatmax": 31,
-    "coolmin": 16,
-    "coolmax": 31,
-    "power": "on",
-    "mode": "heat",
-    "set_temperature": 19.5,
-    "tinp": "wireless",
-    "oper": false,
-    "fan": "auto",
-    "vane0": "auto",
-    "vane1": "auto",
-    "vane2": "auto",
-    "vane3": "auto",
-    "dred": 0,
-    "opdata": {
-      "modelou": 0,
-      "modeliu": 0,
-      "capacity": 0,
-      "Tpipein": 0,
-      "Tpipeout": 0,
-      "Tpipemid": 23,
-      "oilchgw": false,
-      "defrost": false,
-      "preheat": true,
-      "error_code": 0,
-      "iufanhrsrun": 0,
-      "iuhrsrun": 0
-    },
-    "autodry": false,
-    "hswing": false,
-    "vswing": true,
-    "purifier": false,
-    "humidifier": false,
-    "swirl": false,
-    "actual_temperature": 19
+  "general": {
+    "t_heatmin": 17.0,
+    "t_heatmax": 23.0,
+    "t_coolmin": 20.0,
+    "t_coolmax": 31.0,
+    "t_protmin": 12.0,
+    "t_protmax": 32.0,
+    "t_protena": false,
+    "t_protst": "off",
+    "win_open_delay": 60,
+    "win_close_delay": 10
   },
   "sensor": {
     "thermometer": {
-      "mac": "A4:C1:38:AC:69:7A",
-      "name": "Clima_AC697A",
-      "batt": 99,
-      "hact": 64,
-      "rssi": -63,
-      "offset": 0,
-      "tact": 19,
-      "last": -3
+      "tact": 20.4,
+      "hact": 41,
+      "offset": 0.0,
+      "mac": "A4:C1:38:1C:92:2F",
+      "name": "ATC_1C922F",
+      "batt": 72,
+      "rssi": -71,
+      "sq": 96,
+      "last": -6
     }
   }
 }
