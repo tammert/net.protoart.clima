@@ -61,7 +61,7 @@
       "step": 0.1
     },
     "measure_temperature.indoor": {
-      "title": {"en": "Unit temperature"},
+      "title": {"en": "AC control temperature"},
       "step": 0.1
     }
   },
