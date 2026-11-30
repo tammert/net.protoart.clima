@@ -1,8 +1,0 @@
-{
-  "type": "boolean",
-  "title": {"en": "External sensor"},
-  "uiComponent": "sensor",
-  "getable": true,
-  "setable": false,
-  "icon": "/assets/tinp_external.svg"
-}

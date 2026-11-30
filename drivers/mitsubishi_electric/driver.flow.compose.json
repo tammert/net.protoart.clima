@@ -1,6 +1,28 @@
 {
   "triggers": [
     {
+      "id": "me_control_temperature_changed",
+      "title": {"en": "Control temperature changed"},
+      "highlight": true,
+      "tokens": [
+        {
+          "name": "me_control_temperature",
+          "title": {"en": "Control temperature"},
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "me_tinp_external_true",
+      "title": {"en": "External sensor turned on"},
+      "titleFormatted": {"en": "External sensor turned on"}
+    },
+    {
+      "id": "me_tinp_external_false",
+      "title": {"en": "External sensor turned off"},
+      "titleFormatted": {"en": "External sensor turned off"}
+    },
+    {
       "id": "me_operating_mode_changed",
       "title": {"en": "Operating mode has changed"},
       "titleFormatted": {"en": "Operating mode has changed to [[me_operating_mode]]"},

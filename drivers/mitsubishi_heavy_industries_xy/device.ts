@@ -14,7 +14,7 @@ module.exports = class MitsubishiHeavyIndustriesXyDevice extends ClimateControlD
 
         this.brand = "mhi_xy"
         await super.onInit();
-        await super.migrateCapabilities(['tinp_external', 'measure_temperature.control'], [])
+        await super.migrateCapabilities(['mhi_xy_tinp_external', 'mhi_xy_control_temperature'], [])
 
         // Start polling
         await this.startPolling(this.getSetting("polling_interval") || 1 as number)

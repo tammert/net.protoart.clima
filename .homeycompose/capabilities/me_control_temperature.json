@@ -1,0 +1,13 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Control temperature"
+  },
+  "uiComponent": "sensor",
+  "getable": true,
+  "setable": false,
+  "icon": "/assets/control_temperature.svg",
+  "insights": true,
+  "step": 0.1,
+  "decimals": 1
+}

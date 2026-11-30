@@ -1,6 +1,28 @@
 {
   "triggers": [
     {
+      "id": "lg_control_temperature_changed",
+      "title": {"en": "Control temperature changed"},
+      "highlight": true,
+      "tokens": [
+        {
+          "name": "lg_control_temperature",
+          "title": {"en": "Control temperature"},
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "lg_tinp_external_true",
+      "title": {"en": "External sensor turned on"},
+      "titleFormatted": {"en": "External sensor turned on"}
+    },
+    {
+      "id": "lg_tinp_external_false",
+      "title": {"en": "External sensor turned off"},
+      "titleFormatted": {"en": "External sensor turned off"}
+    },
+    {
       "id": "lg_operating_mode_changed",
       "title": {"en": "Operating mode has changed"},
       "titleFormatted": {"en": "Operating mode has changed to [[lg_operating_mode]]"},

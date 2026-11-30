@@ -20,8 +20,8 @@
     "measure_power",
     "measure_temperature",
     "measure_temperature.outside",
-    "measure_temperature.control",
-    "tinp_external",
+    "mhi_control_temperature",
+    "mhi_tinp_external",
     "measure_battery",
     "measure_humidity"
   ],
@@ -60,10 +60,6 @@
     },
     "measure_temperature.outside": {
       "title": {"en": "Temperature outside"},
-      "step": 0.1
-    },
-    "measure_temperature.control": {
-      "title": {"en": "Control temperature"},
       "step": 0.1
     }
   },
