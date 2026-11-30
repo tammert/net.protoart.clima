@@ -163,6 +163,11 @@
   ],
   "conditions": [
     {
+      "id": "pana_tinp_external_is",
+      "title": {"en": "External sensor is on"},
+      "titleFormatted": {"en": "External sensor !{{is|is not}} on"}
+    },
+    {
       "id": "pana_operating_mode_is",
       "title": {"en": "Operating mode is"},
       "titleFormatted": {"en": "Operating mode !{{is|is not}} [[pana_operating_mode]]"},

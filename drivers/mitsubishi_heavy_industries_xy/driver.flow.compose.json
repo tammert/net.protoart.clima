@@ -73,6 +73,11 @@
   ],
   "conditions": [
     {
+      "id": "mhi_xy_tinp_external_is",
+      "title": {"en": "External sensor is on"},
+      "titleFormatted": {"en": "External sensor !{{is|is not}} on"}
+    },
+    {
       "id": "mhi_xy_operating_mode_is",
       "title": {"en": "Operating mode is"},
       "titleFormatted": {"en": "Operating mode !{{is|is not}} [[mhi_xy_operating_mode]]"},
