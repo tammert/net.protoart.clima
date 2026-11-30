@@ -9,7 +9,7 @@
     "mhi_xy_vane_mode",
     "target_temperature",
     "measure_temperature",
-    "mhi_xy_control_temperature",
+    "measure_temperature.control",
     "mhi_xy_tinp_external",
     "measure_battery",
     "measure_humidity"
@@ -46,6 +46,10 @@
     },
     "measure_temperature": {
       "title": {"en": "Temperature inside"}
+    },
+    "measure_temperature.control": {
+      "title": {"en": "Control temperature"},
+      "step": 0.1
     }
   },
   "energy": {

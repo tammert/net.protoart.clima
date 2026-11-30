@@ -19,7 +19,7 @@ module.exports = class MitsubishiHeavyIndustriesDevice extends ClimateControlDev
         this.brand = "mhi"
         await super.onInit();
         await super.migrateCapabilities(
-            ['mhi_silent_mode', 'mhi_auto3d', 'mhi_tinp_external', 'mhi_control_temperature'],
+            ['mhi_silent_mode', 'mhi_auto3d', 'mhi_tinp_external', 'measure_temperature.control'],
             []
         )
 

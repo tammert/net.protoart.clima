@@ -21,7 +21,7 @@ module.exports = class PanasonicDevice extends ClimateControlDevice {
 
         this.brand = "pana"
         await super.onInit();
-        await super.migrateCapabilities(['pana_tinp_external', 'pana_control_temperature'], [])
+        await super.migrateCapabilities(['pana_tinp_external', 'measure_temperature.control'], [])
 
         // Register brand-specific capability listeners
         this.registerApiCapabilityListener(`${this.brand}_milddry`, 'setMildDry', 'mild dry');

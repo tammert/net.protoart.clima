@@ -1,18 +1,6 @@
 {
   "triggers": [
     {
-      "id": "mhi_control_temperature_changed",
-      "title": {"en": "Control temperature changed"},
-      "highlight": true,
-      "tokens": [
-        {
-          "name": "mhi_control_temperature",
-          "title": {"en": "Control temperature"},
-          "type": "number"
-        }
-      ]
-    },
-    {
       "id": "mhi_tinp_external_true",
       "title": {"en": "External sensor turned on"},
       "titleFormatted": {"en": "External sensor turned on"}
