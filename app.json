@@ -37,6 +37,38 @@
   "flow": {
     "triggers": [
       {
+        "id": "lg_tinp_external_true",
+        "title": {
+          "en": "External sensor turned on"
+        },
+        "titleFormatted": {
+          "en": "External sensor turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lg"
+          }
+        ]
+      },
+      {
+        "id": "lg_tinp_external_false",
+        "title": {
+          "en": "External sensor turned off"
+        },
+        "titleFormatted": {
+          "en": "External sensor turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lg"
+          }
+        ]
+      },
+      {
         "id": "lg_operating_mode_changed",
         "title": {
           "en": "Operating mode has changed"
@@ -431,6 +463,38 @@
         ]
       },
       {
+        "id": "me_tinp_external_true",
+        "title": {
+          "en": "External sensor turned on"
+        },
+        "titleFormatted": {
+          "en": "External sensor turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=mitsubishi_electric"
+          }
+        ]
+      },
+      {
+        "id": "me_tinp_external_false",
+        "title": {
+          "en": "External sensor turned off"
+        },
+        "titleFormatted": {
+          "en": "External sensor turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=mitsubishi_electric"
+          }
+        ]
+      },
+      {
         "id": "me_operating_mode_changed",
         "title": {
           "en": "Operating mode has changed"
@@ -711,6 +775,38 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=mitsubishi_electric"
+          }
+        ]
+      },
+      {
+        "id": "mhi_tinp_external_true",
+        "title": {
+          "en": "External sensor turned on"
+        },
+        "titleFormatted": {
+          "en": "External sensor turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=mitsubishi_heavy_industries"
+          }
+        ]
+      },
+      {
+        "id": "mhi_tinp_external_false",
+        "title": {
+          "en": "External sensor turned off"
+        },
+        "titleFormatted": {
+          "en": "External sensor turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=mitsubishi_heavy_industries"
           }
         ]
       },
@@ -1057,6 +1153,38 @@
         ]
       },
       {
+        "id": "mhi_xy_tinp_external_true",
+        "title": {
+          "en": "External sensor turned on"
+        },
+        "titleFormatted": {
+          "en": "External sensor turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=mitsubishi_heavy_industries_xy"
+          }
+        ]
+      },
+      {
+        "id": "mhi_xy_tinp_external_false",
+        "title": {
+          "en": "External sensor turned off"
+        },
+        "titleFormatted": {
+          "en": "External sensor turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=mitsubishi_heavy_industries_xy"
+          }
+        ]
+      },
+      {
         "id": "mhi_xy_operating_mode_changed",
         "title": {
           "en": "Operating mode has changed"
@@ -1226,6 +1354,38 @@
                 }
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "pana_tinp_external_true",
+        "title": {
+          "en": "External sensor turned on"
+        },
+        "titleFormatted": {
+          "en": "External sensor turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=panasonic"
+          }
+        ]
+      },
+      {
+        "id": "pana_tinp_external_false",
+        "title": {
+          "en": "External sensor turned off"
+        },
+        "titleFormatted": {
+          "en": "External sensor turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=panasonic"
           }
         ]
       },
@@ -1687,6 +1847,22 @@
     ],
     "conditions": [
       {
+        "id": "lg_tinp_external_is",
+        "title": {
+          "en": "External sensor is on"
+        },
+        "titleFormatted": {
+          "en": "External sensor !{{is|is not}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=lg"
+          }
+        ]
+      },
+      {
         "id": "lg_operating_mode_is",
         "title": {
           "en": "Operating mode is"
@@ -1960,6 +2136,22 @@
         ]
       },
       {
+        "id": "me_tinp_external_is",
+        "title": {
+          "en": "External sensor is on"
+        },
+        "titleFormatted": {
+          "en": "External sensor !{{is|is not}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=mitsubishi_electric"
+          }
+        ]
+      },
+      {
         "id": "me_operating_mode_is",
         "title": {
           "en": "Operating mode is"
@@ -2222,6 +2414,22 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=mitsubishi_electric"
+          }
+        ]
+      },
+      {
+        "id": "mhi_tinp_external_is",
+        "title": {
+          "en": "External sensor is on"
+        },
+        "titleFormatted": {
+          "en": "External sensor !{{is|is not}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=mitsubishi_heavy_industries"
           }
         ]
       },
@@ -2518,6 +2726,22 @@
         ]
       },
       {
+        "id": "mhi_xy_tinp_external_is",
+        "title": {
+          "en": "External sensor is on"
+        },
+        "titleFormatted": {
+          "en": "External sensor !{{is|is not}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=mitsubishi_heavy_industries_xy"
+          }
+        ]
+      },
+      {
         "id": "mhi_xy_operating_mode_is",
         "title": {
           "en": "Operating mode is"
@@ -2685,6 +2909,22 @@
                 }
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "pana_tinp_external_is",
+        "title": {
+          "en": "External sensor is on"
+        },
+        "titleFormatted": {
+          "en": "External sensor !{{is|is not}} on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=panasonic"
           }
         ]
       },
@@ -4688,6 +4928,8 @@
         "target_temperature",
         "measure_temperature",
         "measure_temperature.pipe_mid",
+        "measure_temperature.control",
+        "lg_tinp_external",
         "measure_battery",
         "measure_humidity"
       ],
@@ -4729,6 +4971,12 @@
         "measure_temperature.pipe_mid": {
           "title": {
             "en": "Pipe middle temperature"
+          },
+          "step": 0.1
+        },
+        "measure_temperature.control": {
+          "title": {
+            "en": "Control temperature"
           },
           "step": 0.1
         }
@@ -4789,6 +5037,8 @@
         "measure_power",
         "measure_temperature",
         "measure_temperature.outside",
+        "measure_temperature.control",
+        "me_tinp_external",
         "measure_battery",
         "measure_humidity"
       ],
@@ -4832,6 +5082,12 @@
             "en": "Temperature outside"
           },
           "step": 1
+        },
+        "measure_temperature.control": {
+          "title": {
+            "en": "Control temperature"
+          },
+          "step": 0.1
         }
       },
       "energy": {
@@ -4894,6 +5150,8 @@
         "measure_power",
         "measure_temperature",
         "measure_temperature.outside",
+        "measure_temperature.control",
+        "mhi_tinp_external",
         "measure_battery",
         "measure_humidity"
       ],
@@ -4935,6 +5193,12 @@
         "measure_temperature.outside": {
           "title": {
             "en": "Temperature outside"
+          },
+          "step": 0.1
+        },
+        "measure_temperature.control": {
+          "title": {
+            "en": "Control temperature"
           },
           "step": 0.1
         }
@@ -4990,6 +5254,8 @@
         "mhi_xy_vane_mode",
         "target_temperature",
         "measure_temperature",
+        "measure_temperature.control",
+        "mhi_xy_tinp_external",
         "measure_battery",
         "measure_humidity"
       ],
@@ -5027,6 +5293,12 @@
           "title": {
             "en": "Temperature inside"
           }
+        },
+        "measure_temperature.control": {
+          "title": {
+            "en": "Control temperature"
+          },
+          "step": 0.1
         }
       },
       "energy": {
@@ -5089,6 +5361,8 @@
         "measure_power",
         "measure_temperature",
         "measure_temperature.outside",
+        "measure_temperature.control",
+        "pana_tinp_external",
         "measure_battery",
         "measure_humidity"
       ],
@@ -5132,6 +5406,12 @@
             "en": "Temperature outside"
           },
           "step": 1
+        },
+        "measure_temperature.control": {
+          "title": {
+            "en": "Control temperature"
+          },
+          "step": 0.1
         }
       },
       "energy": {
@@ -5310,6 +5590,17 @@
       "setable": true,
       "insights": true
     },
+    "lg_tinp_external": {
+      "type": "boolean",
+      "title": {
+        "en": "External sensor"
+      },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "icon": "/assets/tinp_external.svg",
+      "insights": true
+    },
     "lg_vane_mode": {
       "type": "enum",
       "title": {
@@ -5471,6 +5762,17 @@
           }
         }
       ]
+    },
+    "me_tinp_external": {
+      "type": "boolean",
+      "title": {
+        "en": "External sensor"
+      },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "icon": "/assets/tinp_external.svg",
+      "insights": true
     },
     "me_vane_mode": {
       "type": "enum",
@@ -5726,6 +6028,17 @@
       "setable": true,
       "insights": true
     },
+    "mhi_tinp_external": {
+      "type": "boolean",
+      "title": {
+        "en": "External sensor"
+      },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "icon": "/assets/tinp_external.svg",
+      "insights": true
+    },
     "mhi_vane_mode": {
       "type": "enum",
       "title": {
@@ -5913,6 +6226,17 @@
           }
         }
       ]
+    },
+    "mhi_xy_tinp_external": {
+      "type": "boolean",
+      "title": {
+        "en": "External sensor"
+      },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "icon": "/assets/tinp_external.svg",
+      "insights": true
     },
     "mhi_xy_vane_mode": {
       "type": "enum",
@@ -6122,6 +6446,17 @@
           }
         }
       ]
+    },
+    "pana_tinp_external": {
+      "type": "boolean",
+      "title": {
+        "en": "External sensor"
+      },
+      "uiComponent": "sensor",
+      "getable": true,
+      "setable": false,
+      "icon": "/assets/tinp_external.svg",
+      "insights": true
     },
     "pana_vane_mode": {
       "type": "enum",
