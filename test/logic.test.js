@@ -2,7 +2,7 @@
 // Run with `npm test` (compiles TypeScript to .homeybuild first).
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { tinpIsExternal, toBoolean, modelMatchesBrand } = require('../.homeybuild/lib/utils.js');
+const { toTinpEnumValue, toBoolean, modelMatchesBrand } = require('../.homeybuild/lib/utils.js');
 const ApiClient = require('../.homeybuild/lib/apiClient.js').default;
 
 test('toBoolean accepts only the documented truthy values', () => {
@@ -14,12 +14,15 @@ test('toBoolean accepts only the documented truthy values', () => {
     }
 });
 
-test('tinpIsExternal: only a missing or internal input reads as not-external', () => {
-    for (const external of ['wireless', 'external', 'hardwired']) {
-        assert.strictEqual(tinpIsExternal(external), true, `${external} should be external`);
+test('toTinpEnumValue passes the observed vendor values through unchanged', () => {
+    for (const value of ['internal', 'wireless', 'external']) {
+        assert.strictEqual(toTinpEnumValue(value), value, `${value} should pass through as itself`);
     }
-    for (const notExternal of ['internal', '', undefined, null]) {
-        assert.strictEqual(tinpIsExternal(notExternal), false, `${JSON.stringify(notExternal)} should not be external`);
+});
+
+test('toTinpEnumValue maps every other input to null (null-guarded enum publish)', () => {
+    for (const other of ['wired', 'INTERNAL', '', undefined, null, 42, {}]) {
+        assert.strictEqual(toTinpEnumValue(other), null, `${JSON.stringify(other)} should be null`);
     }
 });
 

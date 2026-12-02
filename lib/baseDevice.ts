@@ -1,6 +1,6 @@
 import Homey from 'homey';
 import ApiClient, {ApiEndpoints} from "./apiClient";
-import {tinpIsExternal, toBoolean} from "./utils";
+import {toTinpEnumValue, toBoolean} from "./utils";
 
 abstract class ClimateControlDevice extends Homey.Device {
     protected apiClient!: ApiClient
@@ -197,7 +197,11 @@ abstract class ClimateControlDevice extends Homey.Device {
             await this.setCapabilityValue('target_temperature', status.heatpump.set_temperature);
             await this.setCapabilityValue('measure_temperature', this.apiClient.getTemperatureFromStatus(status));
             await this.setCapabilityValue('measure_temperature.control', status.heatpump.actual_temperature);
-            await this.setCapabilityValue(`${this.brand}_tinp_external`, tinpIsExternal(status.heatpump.tinp));
+            const tinpValue = toTinpEnumValue(status.heatpump.tinp);
+            if (tinpValue === null) {
+                this.log(`unknown tinp value from device: ${JSON.stringify(status.heatpump.tinp)}`);
+            }
+            await this.setCapabilityValue(`${this.brand}_tinp`, tinpValue);
 
             if (status.sensor && status.sensor.thermometer && status.sensor.thermometer.name != '-') {
                 await this.setCapabilityValue('measure_humidity', status.sensor.thermometer.hact);

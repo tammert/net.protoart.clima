@@ -24,10 +24,16 @@ export function boolToOnOff(value: boolean): string {
     return value ? "on" : "off";
 }
 
-// tinp names which temperature input the unit controls against: 'internal' is its own sensor,
-// 'wireless'/'external' (and any future non-internal kind) mean an outside sensor drives it.
-export function tinpIsExternal(tinp: unknown): boolean {
-    return typeof tinp === 'string' && tinp.length > 0 && tinp !== 'internal';
+// tinp names which temperature input the unit controls against. Published as an enum, so
+// only observed vendor values may reach setCapabilityValue: an id outside the declared
+// values THROWS, and the poll-level catch would mark the whole device unavailable.
+// shortcut: unknown values publish null (card shows unknown, raw value logged), upgrade
+// when the vendor publishes the full value set.
+const TINP_VALUES = ['internal', 'wireless', 'external'] as const;
+export type TinpValue = typeof TINP_VALUES[number];
+
+export function toTinpEnumValue(tinp: unknown): TinpValue | null {
+    return TINP_VALUES.includes(tinp as TinpValue) ? (tinp as TinpValue) : null;
 }
 
 // A driver claims a discovered model like `HW_MHI_XY_ATA_WIFI` by its word prefix;
