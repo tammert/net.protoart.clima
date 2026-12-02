@@ -1,14 +1,22 @@
 {
   "triggers": [
     {
-      "id": "mhi_xy_tinp_external_true",
-      "title": {"en": "External sensor turned on"},
-      "titleFormatted": {"en": "External sensor turned on"}
-    },
-    {
-      "id": "mhi_xy_tinp_external_false",
-      "title": {"en": "External sensor turned off"},
-      "titleFormatted": {"en": "External sensor turned off"}
+      "id": "mhi_xy_tinp_changed",
+      "title": {"en": "Temperature input has changed"},
+      "titleFormatted": {"en": "Temperature input has changed to [[mhi_xy_tinp]]"},
+      "args": [
+        {
+          "name": "mhi_xy_tinp",
+          "title": {"en": "Temperature input"},
+          "type": "dropdown",
+          "values": [
+            {"id": "internal", "title": {"en": "Internal"}},
+            {"id": "wireless", "title": {"en": "Wireless"}},
+            {"id": "external", "title": {"en": "External"}}
+          ]
+        }
+      ],
+      "highlight": true
     },
     {
       "id": "mhi_xy_operating_mode_changed",
@@ -73,9 +81,21 @@
   ],
   "conditions": [
     {
-      "id": "mhi_xy_tinp_external_is",
-      "title": {"en": "External sensor is on"},
-      "titleFormatted": {"en": "External sensor !{{is|is not}} on"}
+      "id": "mhi_xy_tinp_is",
+      "title": {"en": "Temperature input is"},
+      "titleFormatted": {"en": "Temperature input !{{is|is not}} [[mhi_xy_tinp]]"},
+      "args": [
+        {
+          "name": "mhi_xy_tinp",
+          "title": {"en": "Temperature input"},
+          "type": "dropdown",
+          "values": [
+            {"id": "internal", "title": {"en": "Internal"}},
+            {"id": "wireless", "title": {"en": "Wireless"}},
+            {"id": "external", "title": {"en": "External"}}
+          ]
+        }
+      ]
     },
     {
       "id": "mhi_xy_operating_mode_is",

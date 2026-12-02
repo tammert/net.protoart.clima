@@ -21,7 +21,7 @@
     "measure_temperature",
     "measure_temperature.outside",
     "measure_temperature.control",
-    "pana_tinp_external",
+    "pana_tinp",
     "measure_battery",
     "measure_humidity"
   ],
