@@ -1,0 +1,13 @@
+{
+  "type": "enum",
+  "title": {"en": "Temperature input"},
+  "uiComponent": "sensor",
+  "getable": true,
+  "setable": false,
+  "icon": "/assets/tinp_external.svg",
+  "values": [
+    {"id": "internal", "title": {"en": "Internal"}},
+    {"id": "wireless", "title": {"en": "Wireless"}},
+    {"id": "external", "title": {"en": "External"}}
+  ]
+}
