@@ -37,36 +37,48 @@
   "flow": {
     "triggers": [
       {
-        "id": "lg_tinp_external_true",
+        "id": "lg_tinp_changed",
         "title": {
-          "en": "External sensor turned on"
+          "en": "Temperature input has changed"
         },
         "titleFormatted": {
-          "en": "External sensor turned on"
+          "en": "Temperature input has changed to [[lg_tinp]]"
         },
         "args": [
           {
             "type": "device",
             "name": "device",
             "filter": "driver_id=lg"
-          }
-        ]
-      },
-      {
-        "id": "lg_tinp_external_false",
-        "title": {
-          "en": "External sensor turned off"
-        },
-        "titleFormatted": {
-          "en": "External sensor turned off"
-        },
-        "args": [
+          },
           {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=lg"
+            "name": "lg_tinp",
+            "title": {
+              "en": "Temperature input"
+            },
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "internal",
+                "title": {
+                  "en": "Internal"
+                }
+              },
+              {
+                "id": "wireless",
+                "title": {
+                  "en": "Wireless"
+                }
+              },
+              {
+                "id": "external",
+                "title": {
+                  "en": "External"
+                }
+              }
+            ]
           }
-        ]
+        ],
+        "highlight": true
       },
       {
         "id": "lg_operating_mode_changed",
@@ -463,36 +475,48 @@
         ]
       },
       {
-        "id": "me_tinp_external_true",
+        "id": "me_tinp_changed",
         "title": {
-          "en": "External sensor turned on"
+          "en": "Temperature input has changed"
         },
         "titleFormatted": {
-          "en": "External sensor turned on"
+          "en": "Temperature input has changed to [[me_tinp]]"
         },
         "args": [
           {
             "type": "device",
             "name": "device",
             "filter": "driver_id=mitsubishi_electric"
-          }
-        ]
-      },
-      {
-        "id": "me_tinp_external_false",
-        "title": {
-          "en": "External sensor turned off"
-        },
-        "titleFormatted": {
-          "en": "External sensor turned off"
-        },
-        "args": [
+          },
           {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=mitsubishi_electric"
+            "name": "me_tinp",
+            "title": {
+              "en": "Temperature input"
+            },
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "internal",
+                "title": {
+                  "en": "Internal"
+                }
+              },
+              {
+                "id": "wireless",
+                "title": {
+                  "en": "Wireless"
+                }
+              },
+              {
+                "id": "external",
+                "title": {
+                  "en": "External"
+                }
+              }
+            ]
           }
-        ]
+        ],
+        "highlight": true
       },
       {
         "id": "me_operating_mode_changed",
@@ -779,36 +803,48 @@
         ]
       },
       {
-        "id": "mhi_tinp_external_true",
+        "id": "mhi_tinp_changed",
         "title": {
-          "en": "External sensor turned on"
+          "en": "Temperature input has changed"
         },
         "titleFormatted": {
-          "en": "External sensor turned on"
+          "en": "Temperature input has changed to [[mhi_tinp]]"
         },
         "args": [
           {
             "type": "device",
             "name": "device",
             "filter": "driver_id=mitsubishi_heavy_industries"
-          }
-        ]
-      },
-      {
-        "id": "mhi_tinp_external_false",
-        "title": {
-          "en": "External sensor turned off"
-        },
-        "titleFormatted": {
-          "en": "External sensor turned off"
-        },
-        "args": [
+          },
           {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=mitsubishi_heavy_industries"
+            "name": "mhi_tinp",
+            "title": {
+              "en": "Temperature input"
+            },
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "internal",
+                "title": {
+                  "en": "Internal"
+                }
+              },
+              {
+                "id": "wireless",
+                "title": {
+                  "en": "Wireless"
+                }
+              },
+              {
+                "id": "external",
+                "title": {
+                  "en": "External"
+                }
+              }
+            ]
           }
-        ]
+        ],
+        "highlight": true
       },
       {
         "id": "mhi_operating_mode_changed",
@@ -1153,36 +1189,48 @@
         ]
       },
       {
-        "id": "mhi_xy_tinp_external_true",
+        "id": "mhi_xy_tinp_changed",
         "title": {
-          "en": "External sensor turned on"
+          "en": "Temperature input has changed"
         },
         "titleFormatted": {
-          "en": "External sensor turned on"
+          "en": "Temperature input has changed to [[mhi_xy_tinp]]"
         },
         "args": [
           {
             "type": "device",
             "name": "device",
             "filter": "driver_id=mitsubishi_heavy_industries_xy"
-          }
-        ]
-      },
-      {
-        "id": "mhi_xy_tinp_external_false",
-        "title": {
-          "en": "External sensor turned off"
-        },
-        "titleFormatted": {
-          "en": "External sensor turned off"
-        },
-        "args": [
+          },
           {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=mitsubishi_heavy_industries_xy"
+            "name": "mhi_xy_tinp",
+            "title": {
+              "en": "Temperature input"
+            },
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "internal",
+                "title": {
+                  "en": "Internal"
+                }
+              },
+              {
+                "id": "wireless",
+                "title": {
+                  "en": "Wireless"
+                }
+              },
+              {
+                "id": "external",
+                "title": {
+                  "en": "External"
+                }
+              }
+            ]
           }
-        ]
+        ],
+        "highlight": true
       },
       {
         "id": "mhi_xy_operating_mode_changed",
@@ -1358,36 +1406,48 @@
         ]
       },
       {
-        "id": "pana_tinp_external_true",
+        "id": "pana_tinp_changed",
         "title": {
-          "en": "External sensor turned on"
+          "en": "Temperature input has changed"
         },
         "titleFormatted": {
-          "en": "External sensor turned on"
+          "en": "Temperature input has changed to [[pana_tinp]]"
         },
         "args": [
           {
             "type": "device",
             "name": "device",
             "filter": "driver_id=panasonic"
-          }
-        ]
-      },
-      {
-        "id": "pana_tinp_external_false",
-        "title": {
-          "en": "External sensor turned off"
-        },
-        "titleFormatted": {
-          "en": "External sensor turned off"
-        },
-        "args": [
+          },
           {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=panasonic"
+            "name": "pana_tinp",
+            "title": {
+              "en": "Temperature input"
+            },
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "internal",
+                "title": {
+                  "en": "Internal"
+                }
+              },
+              {
+                "id": "wireless",
+                "title": {
+                  "en": "Wireless"
+                }
+              },
+              {
+                "id": "external",
+                "title": {
+                  "en": "External"
+                }
+              }
+            ]
           }
-        ]
+        ],
+        "highlight": true
       },
       {
         "id": "pana_operating_mode_changed",
@@ -1847,18 +1907,45 @@
     ],
     "conditions": [
       {
-        "id": "lg_tinp_external_is",
+        "id": "lg_tinp_is",
         "title": {
-          "en": "External sensor is on"
+          "en": "Temperature input is"
         },
         "titleFormatted": {
-          "en": "External sensor !{{is|is not}} on"
+          "en": "Temperature input !{{is|is not}} [[lg_tinp]]"
         },
         "args": [
           {
             "type": "device",
             "name": "device",
             "filter": "driver_id=lg"
+          },
+          {
+            "name": "lg_tinp",
+            "title": {
+              "en": "Temperature input"
+            },
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "internal",
+                "title": {
+                  "en": "Internal"
+                }
+              },
+              {
+                "id": "wireless",
+                "title": {
+                  "en": "Wireless"
+                }
+              },
+              {
+                "id": "external",
+                "title": {
+                  "en": "External"
+                }
+              }
+            ]
           }
         ]
       },
@@ -2136,18 +2223,45 @@
         ]
       },
       {
-        "id": "me_tinp_external_is",
+        "id": "me_tinp_is",
         "title": {
-          "en": "External sensor is on"
+          "en": "Temperature input is"
         },
         "titleFormatted": {
-          "en": "External sensor !{{is|is not}} on"
+          "en": "Temperature input !{{is|is not}} [[me_tinp]]"
         },
         "args": [
           {
             "type": "device",
             "name": "device",
             "filter": "driver_id=mitsubishi_electric"
+          },
+          {
+            "name": "me_tinp",
+            "title": {
+              "en": "Temperature input"
+            },
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "internal",
+                "title": {
+                  "en": "Internal"
+                }
+              },
+              {
+                "id": "wireless",
+                "title": {
+                  "en": "Wireless"
+                }
+              },
+              {
+                "id": "external",
+                "title": {
+                  "en": "External"
+                }
+              }
+            ]
           }
         ]
       },
@@ -2418,18 +2532,45 @@
         ]
       },
       {
-        "id": "mhi_tinp_external_is",
+        "id": "mhi_tinp_is",
         "title": {
-          "en": "External sensor is on"
+          "en": "Temperature input is"
         },
         "titleFormatted": {
-          "en": "External sensor !{{is|is not}} on"
+          "en": "Temperature input !{{is|is not}} [[mhi_tinp]]"
         },
         "args": [
           {
             "type": "device",
             "name": "device",
             "filter": "driver_id=mitsubishi_heavy_industries"
+          },
+          {
+            "name": "mhi_tinp",
+            "title": {
+              "en": "Temperature input"
+            },
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "internal",
+                "title": {
+                  "en": "Internal"
+                }
+              },
+              {
+                "id": "wireless",
+                "title": {
+                  "en": "Wireless"
+                }
+              },
+              {
+                "id": "external",
+                "title": {
+                  "en": "External"
+                }
+              }
+            ]
           }
         ]
       },
@@ -2726,18 +2867,45 @@
         ]
       },
       {
-        "id": "mhi_xy_tinp_external_is",
+        "id": "mhi_xy_tinp_is",
         "title": {
-          "en": "External sensor is on"
+          "en": "Temperature input is"
         },
         "titleFormatted": {
-          "en": "External sensor !{{is|is not}} on"
+          "en": "Temperature input !{{is|is not}} [[mhi_xy_tinp]]"
         },
         "args": [
           {
             "type": "device",
             "name": "device",
             "filter": "driver_id=mitsubishi_heavy_industries_xy"
+          },
+          {
+            "name": "mhi_xy_tinp",
+            "title": {
+              "en": "Temperature input"
+            },
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "internal",
+                "title": {
+                  "en": "Internal"
+                }
+              },
+              {
+                "id": "wireless",
+                "title": {
+                  "en": "Wireless"
+                }
+              },
+              {
+                "id": "external",
+                "title": {
+                  "en": "External"
+                }
+              }
+            ]
           }
         ]
       },
@@ -2913,18 +3081,45 @@
         ]
       },
       {
-        "id": "pana_tinp_external_is",
+        "id": "pana_tinp_is",
         "title": {
-          "en": "External sensor is on"
+          "en": "Temperature input is"
         },
         "titleFormatted": {
-          "en": "External sensor !{{is|is not}} on"
+          "en": "Temperature input !{{is|is not}} [[pana_tinp]]"
         },
         "args": [
           {
             "type": "device",
             "name": "device",
             "filter": "driver_id=panasonic"
+          },
+          {
+            "name": "pana_tinp",
+            "title": {
+              "en": "Temperature input"
+            },
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "internal",
+                "title": {
+                  "en": "Internal"
+                }
+              },
+              {
+                "id": "wireless",
+                "title": {
+                  "en": "Wireless"
+                }
+              },
+              {
+                "id": "external",
+                "title": {
+                  "en": "External"
+                }
+              }
+            ]
           }
         ]
       },
@@ -4929,7 +5124,7 @@
         "measure_temperature",
         "measure_temperature.pipe_mid",
         "measure_temperature.control",
-        "lg_tinp_external",
+        "lg_tinp",
         "measure_battery",
         "measure_humidity"
       ],
@@ -5038,7 +5233,7 @@
         "measure_temperature",
         "measure_temperature.outside",
         "measure_temperature.control",
-        "me_tinp_external",
+        "me_tinp",
         "measure_battery",
         "measure_humidity"
       ],
@@ -5151,7 +5346,7 @@
         "measure_temperature",
         "measure_temperature.outside",
         "measure_temperature.control",
-        "mhi_tinp_external",
+        "mhi_tinp",
         "measure_battery",
         "measure_humidity"
       ],
@@ -5255,7 +5450,7 @@
         "target_temperature",
         "measure_temperature",
         "measure_temperature.control",
-        "mhi_xy_tinp_external",
+        "mhi_xy_tinp",
         "measure_battery",
         "measure_humidity"
       ],
@@ -5362,7 +5557,7 @@
         "measure_temperature",
         "measure_temperature.outside",
         "measure_temperature.control",
-        "pana_tinp_external",
+        "pana_tinp",
         "measure_battery",
         "measure_humidity"
       ],
@@ -5590,16 +5785,35 @@
       "setable": true,
       "insights": true
     },
-    "lg_tinp_external": {
-      "type": "boolean",
+    "lg_tinp": {
+      "type": "enum",
       "title": {
-        "en": "External sensor"
+        "en": "Temperature input"
       },
       "uiComponent": "sensor",
       "getable": true,
       "setable": false,
-      "icon": "/assets/tinp_external.svg",
-      "insights": true
+      "icon": "/assets/tinp.svg",
+      "values": [
+        {
+          "id": "internal",
+          "title": {
+            "en": "Internal"
+          }
+        },
+        {
+          "id": "wireless",
+          "title": {
+            "en": "Wireless"
+          }
+        },
+        {
+          "id": "external",
+          "title": {
+            "en": "External"
+          }
+        }
+      ]
     },
     "lg_vane_mode": {
       "type": "enum",
@@ -5763,16 +5977,35 @@
         }
       ]
     },
-    "me_tinp_external": {
-      "type": "boolean",
+    "me_tinp": {
+      "type": "enum",
       "title": {
-        "en": "External sensor"
+        "en": "Temperature input"
       },
       "uiComponent": "sensor",
       "getable": true,
       "setable": false,
-      "icon": "/assets/tinp_external.svg",
-      "insights": true
+      "icon": "/assets/tinp.svg",
+      "values": [
+        {
+          "id": "internal",
+          "title": {
+            "en": "Internal"
+          }
+        },
+        {
+          "id": "wireless",
+          "title": {
+            "en": "Wireless"
+          }
+        },
+        {
+          "id": "external",
+          "title": {
+            "en": "External"
+          }
+        }
+      ]
     },
     "me_vane_mode": {
       "type": "enum",
@@ -6028,16 +6261,35 @@
       "setable": true,
       "insights": true
     },
-    "mhi_tinp_external": {
-      "type": "boolean",
+    "mhi_tinp": {
+      "type": "enum",
       "title": {
-        "en": "External sensor"
+        "en": "Temperature input"
       },
       "uiComponent": "sensor",
       "getable": true,
       "setable": false,
-      "icon": "/assets/tinp_external.svg",
-      "insights": true
+      "icon": "/assets/tinp.svg",
+      "values": [
+        {
+          "id": "internal",
+          "title": {
+            "en": "Internal"
+          }
+        },
+        {
+          "id": "wireless",
+          "title": {
+            "en": "Wireless"
+          }
+        },
+        {
+          "id": "external",
+          "title": {
+            "en": "External"
+          }
+        }
+      ]
     },
     "mhi_vane_mode": {
       "type": "enum",
@@ -6227,16 +6479,35 @@
         }
       ]
     },
-    "mhi_xy_tinp_external": {
-      "type": "boolean",
+    "mhi_xy_tinp": {
+      "type": "enum",
       "title": {
-        "en": "External sensor"
+        "en": "Temperature input"
       },
       "uiComponent": "sensor",
       "getable": true,
       "setable": false,
-      "icon": "/assets/tinp_external.svg",
-      "insights": true
+      "icon": "/assets/tinp.svg",
+      "values": [
+        {
+          "id": "internal",
+          "title": {
+            "en": "Internal"
+          }
+        },
+        {
+          "id": "wireless",
+          "title": {
+            "en": "Wireless"
+          }
+        },
+        {
+          "id": "external",
+          "title": {
+            "en": "External"
+          }
+        }
+      ]
     },
     "mhi_xy_vane_mode": {
       "type": "enum",
@@ -6447,16 +6718,35 @@
         }
       ]
     },
-    "pana_tinp_external": {
-      "type": "boolean",
+    "pana_tinp": {
+      "type": "enum",
       "title": {
-        "en": "External sensor"
+        "en": "Temperature input"
       },
       "uiComponent": "sensor",
       "getable": true,
       "setable": false,
-      "icon": "/assets/tinp_external.svg",
-      "insights": true
+      "icon": "/assets/tinp.svg",
+      "values": [
+        {
+          "id": "internal",
+          "title": {
+            "en": "Internal"
+          }
+        },
+        {
+          "id": "wireless",
+          "title": {
+            "en": "Wireless"
+          }
+        },
+        {
+          "id": "external",
+          "title": {
+            "en": "External"
+          }
+        }
+      ]
     },
     "pana_vane_mode": {
       "type": "enum",
