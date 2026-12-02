@@ -55,6 +55,14 @@ class ClimateControlDriver extends Homey.Driver {
             });
         }
 
+        const tinpCapabilityName = `${this.brand}_tinp`
+        const tinpChangedTrigger = this.getTriggerCardSafe(`${tinpCapabilityName}_changed`)
+        if (tinpChangedTrigger) {
+            tinpChangedTrigger.registerRunListener(async (args, state) => {
+                return args[tinpCapabilityName] === args.device.getCapabilityValue(tinpCapabilityName);
+            });
+        }
+
         // Condition ("And...") flow card listeners
         const operatingModeIsCondition = this.getConditionCardSafe(`${operatingModeCapabilityName}_is`)
         if (operatingModeIsCondition) {
@@ -88,6 +96,13 @@ class ClimateControlDriver extends Homey.Driver {
         if (defrostIsCondition) {
             defrostIsCondition.registerRunListener(async (args, state) => {
                 return args.device.getCapabilityValue(defrostCapabilityName);
+            });
+        }
+
+        const tinpIsCondition = this.getConditionCardSafe(`${tinpCapabilityName}_is`)
+        if (tinpIsCondition) {
+            tinpIsCondition.registerRunListener(async (args, state) => {
+                return args[tinpCapabilityName] === args.device.getCapabilityValue(tinpCapabilityName);
             });
         }
 
