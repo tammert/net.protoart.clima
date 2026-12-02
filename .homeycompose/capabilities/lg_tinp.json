@@ -4,7 +4,7 @@
   "uiComponent": "sensor",
   "getable": true,
   "setable": false,
-  "icon": "/assets/tinp_external.svg",
+  "icon": "/assets/tinp.svg",
   "values": [
     {"id": "internal", "title": {"en": "Internal"}},
     {"id": "wireless", "title": {"en": "Wireless"}},
