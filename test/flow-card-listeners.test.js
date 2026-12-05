@@ -19,20 +19,41 @@ test('LG boolean _is listeners return the raw capability value (cards declare no
         assert.strictEqual(m[1].trim(), `args.device.getCapabilityValue('${cap}')`,
             `${cap}_is must return the raw value: the card declares no args, so args.${cap} is undefined and the condition would always be false`);
     }
+    // review finding: the raw-return pattern is only correct while these cards declare NO args —
+    // pin the compose side so adding an arg later forces a listener-pattern update.
+    const compose = JSON.parse(read('drivers/lg/driver.flow.compose.json'));
+    for (const c of compose.conditions || []) {
+        if (/^lg_(autodry|purifier|energy_saving|hswing|vswing)_is$/.test(c.id)) {
+            assert.deepStrictEqual(c.args || [], [], `${c.id} must declare no args (raw-return pattern)`);
+        }
+    }
 });
 
 test('Panasonic preset cards have listeners with the declared dropdown arg', () => {
     const src = read('drivers/panasonic/driver.ts');
-    for (const kind of ['pana_preset_changed', 'pana_preset_is']) {
+    for (const [kind, getter] of [['pana_preset_changed', 'Trigger'], ['pana_preset_is', 'Condition']]) {
         const m = src.match(new RegExp(
-            `get(?:Trigger|Condition)Card\\('${kind}'\\)\\.registerRunListener\\(async \\(args, state\\) => \\{\\s*return ([^;]+);`));
-        assert.ok(m, `${kind} has no run listener (dead card)`);
+            `get${getter}Card\\('${kind}'\\)\\.registerRunListener\\(async \\(args, state\\) => \\{\\s*return ([^;]+);`));
+        assert.ok(m, `${kind} has no ${getter}Card run listener (dead card)`);
         assert.strictEqual(m[1].trim(),
             `args.pana_preset === args.device.getCapabilityValue('pana_preset')`,
             `${kind} must filter on its declared dropdown arg, mirroring baseDriver's enum pattern`);
     }
     assert.match(src, /getActionCard\('pana_preset_set'\)\.registerRunListener\(async \(args, state\) => \{\s*await args\.device\.triggerCapabilityListener\('pana_preset', args\.pana_preset\);/,
         'pana_preset_set must trigger the capability with its dropdown arg');
+    // review finding: source pins alone would still pass if the cards stopped DECLARING the
+    // arg they filter on — pin the compose side too.
+    const compose = JSON.parse(read('drivers/panasonic/driver.flow.compose.json'));
+    let presetCards = 0;
+    for (const kind of ['triggers', 'conditions', 'actions']) {
+        for (const c of compose[kind] || []) {
+            if (!c.id.startsWith('pana_preset')) continue;
+            presetCards++;
+            assert.ok((c.args || []).some(a => a.name === 'pana_preset'),
+                `${c.id} must declare the pana_preset dropdown arg its listener filters on`);
+        }
+    }
+    assert.strictEqual(presetCards, 3, 'expected exactly 3 pana_preset cards in compose');
 });
 
 test('battery/humidity lifecycle gate excludes the "-" sentinel like the write gate', () => {
