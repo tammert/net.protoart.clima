@@ -97,5 +97,8 @@
   },
   "0.13.1": {
     "en": "Changed: \"External sensor\" is now \"Temperature input\" — reports internal, wireless or external, with matching Flow cards and a new icon"
+  },
+  "0.13.2": {
+    "en": "Fixed: Panasonic preset flow cards now work; LG \"is enabled\" / \"is not enabled\" conditions now reflect the actual state, so flows using them may start or stop firing; battery/humidity tiles no longer appear on units that report no temperature sensor."
   }
 }
