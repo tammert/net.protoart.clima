@@ -170,7 +170,9 @@ abstract class ClimateControlDevice extends Homey.Device {
         try {
             // check if a wireless temperature sensor is connected - set capabilities accordingly
             const capabilities = this.getCapabilities()
-            if (status.sensor && status.sensor.thermometer) {
+            // sentinel gate must match the value-write gate below: a '-' thermometer name means no
+            // usable sensor, so adding battery/humidity here would create cards that never fill
+            if (status.sensor && status.sensor.thermometer && status.sensor.thermometer.name != '-') {
                 if (!capabilities.includes('measure_battery')) {
                     this.log('adding capability for measure_battery');
                     await this.addCapability('measure_battery');
