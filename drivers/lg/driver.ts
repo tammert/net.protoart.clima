@@ -37,21 +37,23 @@ module.exports = class LGDriver extends ClimateControlDriver {
             return !args.device.getCapabilityValue('lg_vswing');
         });
 
-        // LG-specific condition ("And...") flow card listeners
+        // LG-specific condition ("And...") flow card listeners.
+        // These cards declare NO args — comparing args.<cap> would evaluate undefined === value
+        // (always false). Arg-less boolean _is returns the raw capability value, like mhi/pana/baseDriver.
         this.homey.flow.getConditionCard('lg_autodry_is').registerRunListener(async (args, state) => {
-            return args.lg_autodry === args.device.getCapabilityValue('lg_autodry');
+            return args.device.getCapabilityValue('lg_autodry');
         });
         this.homey.flow.getConditionCard('lg_purifier_is').registerRunListener(async (args, state) => {
-            return args.lg_purifier === args.device.getCapabilityValue('lg_purifier');
+            return args.device.getCapabilityValue('lg_purifier');
         });
         this.homey.flow.getConditionCard('lg_energy_saving_is').registerRunListener(async (args, state) => {
-            return args.lg_energy_saving === args.device.getCapabilityValue('lg_energy_saving');
+            return args.device.getCapabilityValue('lg_energy_saving');
         });
         this.homey.flow.getConditionCard('lg_hswing_is').registerRunListener(async (args, state) => {
-            return args.lg_hswing === args.device.getCapabilityValue('lg_hswing');
+            return args.device.getCapabilityValue('lg_hswing');
         });
         this.homey.flow.getConditionCard('lg_vswing_is').registerRunListener(async (args, state) => {
-            return args.lg_vswing === args.device.getCapabilityValue('lg_vswing');
+            return args.device.getCapabilityValue('lg_vswing');
         });
 
         // LG-specific action ("Then...") flow card listeners
