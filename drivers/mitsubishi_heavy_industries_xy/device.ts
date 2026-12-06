@@ -28,7 +28,7 @@ module.exports = class MitsubishiHeavyIndustriesXyDevice extends ClimateControlD
             await this.updateStatusBase(status);
 
             // brand-specific capabilities
-            await this.setCapabilityValue(`${this.brand}_vane_mode`, status.heatpump.vane);
+            await this.publishEnum(`${this.brand}_vane_mode`, status.heatpump.vane);
         } catch (error) {
             this.error('failed to update status:', error);
             await this.setUnavailable(error instanceof Error ? error.message : "Unknown error");

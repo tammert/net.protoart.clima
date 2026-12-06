@@ -161,6 +161,17 @@ abstract class ClimateControlDevice extends Homey.Device {
         });
     }
 
+    // An enum capability throws on a value outside its declared set; that throw would land
+    // in the poll catch and mark the device unavailable. Log and skip instead: the tile keeps
+    // its last known value and the raw value lands in the log.
+    protected async publishEnum(capabilityId: string, value: any) {
+        try {
+            await this.setCapabilityValue(capabilityId, value);
+        } catch (error) {
+            this.log(`unknown value for ${capabilityId}, skipped: ${JSON.stringify(value)}`);
+        }
+    }
+
     async updateStatusBase(status: any) {
         if (Homey.env.NODE_ENV === 'development') {
             this.log('status received:\n', status);
@@ -193,8 +204,8 @@ abstract class ClimateControlDevice extends Homey.Device {
 
             // generic capabilities
             await this.setCapabilityValue('onoff', toBoolean(status.heatpump.power));
-            await this.setCapabilityValue(`${this.brand}_operating_mode`, status.heatpump.mode);
-            await this.setCapabilityValue(`${this.brand}_fan_speed`, status.heatpump.fan);
+            await this.publishEnum(`${this.brand}_operating_mode`, status.heatpump.mode);
+            await this.publishEnum(`${this.brand}_fan_speed`, status.heatpump.fan);
             await this.setCapabilityValue('target_temperature', status.heatpump.set_temperature);
             await this.setCapabilityValue('measure_temperature', this.apiClient.getTemperatureFromStatus(status));
             await this.setCapabilityValue('measure_temperature.control', status.heatpump.actual_temperature);
@@ -222,6 +233,10 @@ abstract class ClimateControlDevice extends Homey.Device {
             this.log('onDiscoveryAddressChanged:\n', discoveryResult);
         }
 
+        if (!discoveryResult.txt) {
+            this.log(`address change without a txt block ignored, keeping ${this.getStoreValue('address')}`);
+            return;
+        }
         const address: string = discoveryResult.address
         await this.setStoreValue('address', address)
         this.apiClient = new ApiClient(address, discoveryResult.port, discoveryResult.txt.path, this.apiEndpoints);

@@ -42,14 +42,14 @@ module.exports = class PanasonicDevice extends ClimateControlDevice {
             await this.updateStatusBase(status);
 
             // brand-specific capabilities
-            await this.setCapabilityValue(`${this.brand}_vane_mode`, status.heatpump.vane);
-            await this.setCapabilityValue(`${this.brand}_wide_vane_mode`, status.heatpump.widevane);
+            await this.publishEnum(`${this.brand}_vane_mode`, status.heatpump.vane);
+            await this.publishEnum(`${this.brand}_wide_vane_mode`, status.heatpump.widevane);
             await this.setCapabilityValue(`${this.brand}_defrost_active`, toBoolean(status.heatpump.op.defrost));
             await this.setCapabilityValue(`${this.brand}_milddry`, toBoolean(status.heatpump.milddry));
             await this.setCapabilityValue(`${this.brand}_nanoex`, toBoolean(status.heatpump.nanoex));
             await this.setCapabilityValue(`${this.brand}_eco`, toBoolean(status.heatpump.eco));
             await this.setCapabilityValue(`${this.brand}_econavi`, toBoolean(status.heatpump.econavi));
-            await this.setCapabilityValue(`${this.brand}_preset`, status.heatpump.preset);
+            await this.publishEnum(`${this.brand}_preset`, status.heatpump.preset);
 
             await this.setCapabilityValue('measure_power', status.heatpump.op.pinp);
             await this.setCapabilityValue('measure_temperature.outside', status.heatpump.op.tout);

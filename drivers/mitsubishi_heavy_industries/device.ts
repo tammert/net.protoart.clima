@@ -39,8 +39,8 @@ module.exports = class MitsubishiHeavyIndustriesDevice extends ClimateControlDev
             await this.updateStatusBase(status);
 
             // brand-specific capabilities
-            await this.setCapabilityValue(`${this.brand}_vane_mode`, status.heatpump.vane);
-            await this.setCapabilityValue(`${this.brand}_wide_vane_mode`, status.heatpump.vanelr);
+            await this.publishEnum(`${this.brand}_vane_mode`, status.heatpump.vane);
+            await this.publishEnum(`${this.brand}_wide_vane_mode`, status.heatpump.vanelr);
             await this.setCapabilityValue(`${this.brand}_defrost_active`, toBoolean(status.heatpump.op.defrost));
             await this.setCapabilityValue(`${this.brand}_silent_mode`, toBoolean(status.heatpump.silent_mode));
             await this.setCapabilityValue(`${this.brand}_auto3d`, toBoolean(status.heatpump.auto3d));
