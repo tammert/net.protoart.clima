@@ -107,7 +107,7 @@ export interface MitsubishiElectricStatus {
 }
 
 // Mitsubishi Heavy Industries
-export type MitsubishiHeavyIndustriesOperatingModeEnum = 'auto' | 'cool' | 'dry' | 'heat' | 'fan' | 'off'
+export type MitsubishiHeavyIndustriesOperatingModeEnum = 'auto' | 'cool' | 'dry' | 'heat' | 'fan'
 export type MitsubishiHeavyIndustriesFanSpeedEnum = 'auto' | '1' | '2' | '3' | '4'
 export type MitsubishiHeavyIndustriesVaneModeEnum = 'swing' | '1' | '2' | '3' | '4'
 export type MitsubishiHeavyIndustriesWideVaneModeEnum = 'swing' | '1' | '2' | '3' | '4' | '5' | '6' | '7'
@@ -161,7 +161,7 @@ export interface MitsubishiHeavyIndustriesStatus {
 }
 
 // Mitsubishi Heavy Industries XY
-export type MitsubishiHeavyIndustriesXyOperatingModeEnum = 'auto' | 'cool' | 'dry' | 'heat' | 'fan' | 'off'
+export type MitsubishiHeavyIndustriesXyOperatingModeEnum = 'auto' | 'cool' | 'dry' | 'heat' | 'fan'
 export type MitsubishiHeavyIndustriesXyFanSpeedEnum = 'auto' | '1' | '2' | '3' | '4'
 export type MitsubishiHeavyIndustriesXyVaneModeEnum = 'swing' | '1' | '2' | '3' | '4'
 
