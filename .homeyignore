@@ -1,2 +1,10 @@
 env.json
 /test/
+# dev-only files and captured vendor payloads: the CLI ships everything else
+# that is not matched here (plus its own defaults for dotfiles, TS sources,
+# tsconfig.json and node_modules)
+/json/
+AGENTS.md
+TODO.md
+readme.txt
+Makefile
