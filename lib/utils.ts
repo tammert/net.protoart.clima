@@ -53,3 +53,17 @@ export function modelMatchesBrand(brand: string, model: string): boolean {
         && !(claim.not ?? []).some(p => id.startsWith(p))
         && id.split('_').includes('ATA');
 }
+
+// Pairing list from mDNS discovery results. A result without a txt block (malformed or
+// not a ClimateControl module) is skipped: one bad result must not throw and empty the
+// whole list.
+export function toPairDeviceList(discoveryResults: Record<string, any>, brand: string) {
+    return Object.values(discoveryResults)
+        .filter((r: any) => r && r.txt && r.txt.friendly_name && r.txt.model)
+        .map((r: any) => ({
+            name: r.txt.friendly_name,
+            data: { id: r.id, model: r.txt.model },
+            store: { address: r.address, port: r.port, path: r.txt.path },
+        }))
+        .filter(device => modelMatchesBrand(brand, device.data.model));
+}
