@@ -44,7 +44,7 @@ module.exports = class LGDevice extends ClimateControlDevice {
             await this.updateStatusBase(status);
 
             // brand-specific capabilities
-            await this.setCapabilityValue(`${this.brand}_vane_mode`, status.heatpump.vane1);
+            await this.publishEnum(`${this.brand}_vane_mode`, status.heatpump.vane1);
             await this.setCapabilityValue(`${this.brand}_defrost_active`, toBoolean(status.heatpump.op.defrost));
             await this.setCapabilityValue('measure_temperature.pipe_mid', status.heatpump.op.tpipemid);
             await this.setCapabilityValue(`${this.brand}_autodry`, toBoolean(status.heatpump.autodry));

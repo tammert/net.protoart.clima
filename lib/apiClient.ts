@@ -241,7 +241,6 @@ export interface ApiEndpoints {
     eco?: string;
     econavi?: string;
     preset?: string;
-    restart?: string;
 }
 
 // a dead module at a stale IP must not hang the poll loop: every request carries a hard AbortSignal.timeout cap
