@@ -32,8 +32,7 @@
             {"id": "cool", "title": {"en": "Cool"}},
             {"id": "heat", "title": {"en": "Heat"}},
             {"id": "dry", "title": {"en": "Dry"}},
-            {"id": "fan", "title": {"en": "Fan"}},
-            {"id": "off", "title": {"en": "Off"}}
+            {"id": "fan", "title": {"en": "Fan"}}
           ]
         }
       ],
@@ -111,8 +110,7 @@
             {"id": "cool", "title": {"en": "Cool"}},
             {"id": "heat", "title": {"en": "Heat"}},
             {"id": "dry", "title": {"en": "Dry"}},
-            {"id": "fan", "title": {"en": "Fan"}},
-            {"id": "off", "title": {"en": "Off"}}
+            {"id": "fan", "title": {"en": "Fan"}}
           ]
         }
       ]
@@ -171,8 +169,7 @@
             {"id": "cool", "title": {"en": "Cool"}},
             {"id": "heat", "title": {"en": "Heat"}},
             {"id": "dry", "title": {"en": "Dry"}},
-            {"id": "fan", "title": {"en": "Fan"}},
-            {"id": "off", "title": {"en": "Off"}}
+            {"id": "fan", "title": {"en": "Fan"}}
           ]
         }
       ]
