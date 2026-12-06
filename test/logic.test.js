@@ -120,3 +120,12 @@ test('toPairDeviceList skips malformed mDNS results instead of throwing', () => 
     // The brand filter still applies when the list survives
     assert.deepStrictEqual(toPairDeviceList(results, 'lg').map(d => d.data.id), ['dev-5']);
 });
+
+test('apiClient uses the built-in fetch with a hard timeout on every request', () => {
+    const src = require('node:fs').readFileSync('lib/apiClient.ts', 'utf8');
+    assert.ok(!src.includes("from 'node-fetch'"), 'the node-fetch import must be gone');
+    const fetchCalls = src.match(/await fetch\(/g) || [];
+    const timeouts = src.match(/AbortSignal\.timeout\(REQUEST_TIMEOUT_MS\)/g) || [];
+    assert.ok(fetchCalls.length >= 3, `expected at least the 3 device request sites, saw ${fetchCalls.length}`);
+    assert.strictEqual(timeouts.length, fetchCalls.length, 'every fetch call site must carry AbortSignal.timeout(REQUEST_TIMEOUT_MS)');
+});

@@ -1,4 +1,3 @@
-import fetch from 'node-fetch';
 import {boolToOnOff} from "./utils";
 
 // Generic
@@ -245,7 +244,7 @@ export interface ApiEndpoints {
     restart?: string;
 }
 
-// node-fetch waits forever by default; a dead module at a stale IP must not hang the poll loop
+// a dead module at a stale IP must not hang the poll loop: every request carries a hard AbortSignal.timeout cap
 const REQUEST_TIMEOUT_MS = 5000;
 
 class ApiClient {
@@ -259,7 +258,7 @@ class ApiClient {
 
     async getStatus<T>(): Promise<T> {
         try {
-            const response = await fetch(this.apiUrl, { timeout: REQUEST_TIMEOUT_MS });
+            const response = await fetch(this.apiUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
@@ -282,7 +281,7 @@ class ApiClient {
             url.searchParams.append('cmd', 'heatpump');
             url.searchParams.append(endpoint, valStr);
 
-            const response = await fetch(url.toString(), { timeout: REQUEST_TIMEOUT_MS });
+            const response = await fetch(url.toString(), { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
@@ -373,7 +372,7 @@ class ApiClient {
             const url = new URL(this.apiUrl);
             url.searchParams.append('cmd', 'restart');
 
-            const response = await fetch(url.toString(), { timeout: REQUEST_TIMEOUT_MS });
+            const response = await fetch(url.toString(), { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
