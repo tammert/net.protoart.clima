@@ -48,7 +48,6 @@ abstract class ClimateControlDevice extends Homey.Device {
             try {
                 await this.apiClient.setOperatingMode(value);
                 await this.setCapabilityValue(operatingModeCapabilityName, value);
-                await this.setCapabilityValue('onoff', true); // setting a different operating mode always turns the device on
                 this.log('operating mode set successfully to:', value);
             } catch (error) {
                 this.error('failed to set operating mode:', error);
