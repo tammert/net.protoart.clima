@@ -1,5 +1,5 @@
 import Homey from 'homey';
-import { modelMatchesBrand } from './utils';
+import { toPairDeviceList } from './utils';
 
 class ClimateControlDriver extends Homey.Driver {
     protected brand!: string
@@ -182,23 +182,7 @@ class ClimateControlDriver extends Homey.Driver {
             this.log('onPairListDevices:\n', discoveryStrategy);
         }
 
-        const devices = Object.values(discoveryResults).map((discoveryResult: any) => {
-            return {
-                name: discoveryResult.txt.friendly_name,
-                data: {
-                    id: discoveryResult.id,
-                    model: discoveryResult.txt.model,
-                },
-                store: {
-                    address: discoveryResult.address,
-                    port: discoveryResult.port,
-                    path: discoveryResult.txt.path,
-                }
-            };
-        });
-
-        // return only air-to-air devices matching the brand
-        return devices.filter(device => modelMatchesBrand(this.brand, device.data.model));
+        return toPairDeviceList(discoveryResults, this.brand);
     }
 }
 

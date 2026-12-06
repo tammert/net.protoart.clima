@@ -2,7 +2,7 @@
 // Run with `npm test` (compiles TypeScript to .homeybuild first).
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { toTinpEnumValue, toBoolean, modelMatchesBrand } = require('../.homeybuild/lib/utils.js');
+const { toTinpEnumValue, toBoolean, modelMatchesBrand, toPairDeviceList } = require('../.homeybuild/lib/utils.js');
 const ApiClient = require('../.homeybuild/lib/apiClient.js').default;
 
 test('toBoolean accepts only the documented truthy values', () => {
@@ -65,4 +65,58 @@ test('getTemperatureFromStatus keeps 0 C readings and falls back when no sensor'
     assert.strictEqual(client.getTemperatureFromStatus(status({ external: { temperature: 0 } }, 21)), 0);
     assert.strictEqual(client.getTemperatureFromStatus(status({ thermometer: { tact: 19.5 } }, 21)), 19.5);
     assert.strictEqual(client.getTemperatureFromStatus(status(undefined, 21)), 21);
+});
+
+test('getTemperatureFromStatus skips readings from a no-sensor (-) thermometer', () => {
+    const client = new ApiClient('127.0.0.1', 80, '/control', {});
+    const status = (sensor, actual) => ({ sensor, heatpump: { actual_temperature: actual } });
+    // The ESP32 modules report the thermometer name '-' when no wireless sensor is
+    // connected; whatever sits in tact then (the '-' string or a bogus 0) must not
+    // land on the tile: the external probe or the heatpump reading takes over.
+    for (const bogus of ['-', 0]) {
+        assert.strictEqual(
+            client.getTemperatureFromStatus(status({ thermometer: { name: '-', tact: bogus } }, 21)),
+            21,
+            `tact ${JSON.stringify(bogus)} behind a '-' sensor name must fall back`
+        );
+    }
+    // The external probe is a separate sensor and keeps its own != null gate
+    assert.strictEqual(
+        client.getTemperatureFromStatus(status({ thermometer: { name: '-', tact: '-' }, external: { temperature: 7 } }, 21)),
+        7
+    );
+    // A named sensor keeps publishing, 0 C included
+    assert.strictEqual(
+        client.getTemperatureFromStatus(status({ thermometer: { name: 'Clima_D9485B', tact: 0 } }, 21)),
+        0
+    );
+});
+
+test('toPairDeviceList skips malformed mDNS results instead of throwing', () => {
+    const results = {
+        'dev-1': {
+            id: 'dev-1',
+            address: '192.168.1.50',
+            port: 80,
+            txt: { friendly_name: 'Living room', model: 'ME_CN105_ATA_WIFI', path: '/control' },
+        },
+        'dev-2': { id: 'dev-2' }, // no txt block at all
+        'dev-3': { id: 'dev-3', txt: {} }, // txt without identity fields
+        'dev-4': null, // degenerate result
+        'dev-5': {
+            id: 'dev-5',
+            address: '192.168.1.51',
+            port: 80,
+            txt: { friendly_name: 'Office', model: 'LG_CNREMO_ATA_WIFI', path: '/control' },
+        }, // other brand: dropped by the brand filter
+    };
+    const devices = toPairDeviceList(results, 'me');
+    assert.strictEqual(devices.length, 1);
+    assert.deepStrictEqual(devices[0], {
+        name: 'Living room',
+        data: { id: 'dev-1', model: 'ME_CN105_ATA_WIFI' },
+        store: { address: '192.168.1.50', port: 80, path: '/control' },
+    });
+    // The brand filter still applies when the list survives
+    assert.deepStrictEqual(toPairDeviceList(results, 'lg').map(d => d.data.id), ['dev-5']);
 });
