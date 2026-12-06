@@ -2,7 +2,7 @@
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "net.protoart.clima",
   "version": "0.13.2",
-  "compatibility": ">=12.4.0",
+  "compatibility": ">=12.9.0",
   "sdk": 3,
   "platforms": [
     "local"
@@ -896,12 +896,6 @@
                 "title": {
                   "en": "Fan"
                 }
-              },
-              {
-                "id": "off",
-                "title": {
-                  "en": "Off"
-                }
               }
             ]
           }
@@ -1281,12 +1275,6 @@
                 "id": "fan",
                 "title": {
                   "en": "Fan"
-                }
-              },
-              {
-                "id": "off",
-                "title": {
-                  "en": "Off"
                 }
               }
             ]
@@ -2624,12 +2612,6 @@
                 "title": {
                   "en": "Fan"
                 }
-              },
-              {
-                "id": "off",
-                "title": {
-                  "en": "Off"
-                }
               }
             ]
           }
@@ -2958,12 +2940,6 @@
                 "id": "fan",
                 "title": {
                   "en": "Fan"
-                }
-              },
-              {
-                "id": "off",
-                "title": {
-                  "en": "Off"
                 }
               }
             ]
@@ -4177,12 +4153,6 @@
                 "title": {
                   "en": "Fan"
                 }
-              },
-              {
-                "id": "off",
-                "title": {
-                  "en": "Off"
-                }
               }
             ]
           }
@@ -4509,12 +4479,6 @@
                 "id": "fan",
                 "title": {
                   "en": "Fan"
-                }
-              },
-              {
-                "id": "off",
-                "title": {
-                  "en": "Off"
                 }
               }
             ]
@@ -6229,12 +6193,6 @@
           "title": {
             "en": "Fan"
           }
-        },
-        {
-          "id": "off",
-          "title": {
-            "en": "Off"
-          }
         }
       ]
     },
@@ -6469,12 +6427,6 @@
           "id": "fan",
           "title": {
             "en": "Fan"
-          }
-        },
-        {
-          "id": "off",
-          "title": {
-            "en": "Off"
           }
         }
       ]
