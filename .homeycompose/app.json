@@ -1,6 +1,6 @@
 {
   "id": "net.protoart.clima",
-  "version": "0.13.4",
+  "version": "0.13.5",
   "compatibility": ">=12.9.0",
   "sdk": 3,
   "platforms": [

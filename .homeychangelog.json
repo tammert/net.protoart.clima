@@ -106,5 +106,8 @@
   },
   "0.13.4": {
     "en": "Devices now automatically find their ClimateControl module again after a wifi dropout or router change, instead of staying unavailable until you re-pair it"
+  },
+  "0.13.5": {
+    "en": "Support ClimateControl modules that have their own password set (firmware 3.6.2 and up) via a new optional password setting in device advanced settings"
   }
 }
