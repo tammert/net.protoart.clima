@@ -227,20 +227,44 @@ abstract class ClimateControlDevice extends Homey.Device {
         }
     }
 
-    // when the IP address changes, persists the new value in the store
-    async onDiscoveryAddressChanged(discoveryResult: any) {
-        if (Homey.env.NODE_ENV === 'development') {
-            this.log('onDiscoveryAddressChanged:\n', discoveryResult);
-        }
+    // Homey reports the module's live IP on three discovery events; only AddressChanged
+    // fires for a mid-session IP change, while an app restart or wifi drop re-finds the
+    // box via Available/LastSeenChanged. Listening to AddressChanged alone strands the
+    // device at a stale IP until delete + re-add (tweakers report, Dec 2026), so all
+    // three converge on the rebind handler below.
+    async onDiscoveryAvailable(discoveryResult: any) {
+        await this.rebindIfMoved(discoveryResult, 'available');
+    }
 
-        if (!discoveryResult.txt) {
-            this.log(`address change without a txt block ignored, keeping ${this.getStoreValue('address')}`);
+    async onDiscoveryAddressChanged(discoveryResult: any) {
+        await this.rebindIfMoved(discoveryResult, 'address-changed');
+    }
+
+    async onDiscoveryLastSeenChanged(discoveryResult: any) {
+        await this.rebindIfMoved(discoveryResult, 'last-seen-changed');
+    }
+
+    // A result without a txt block still rebinds: port and path fall back to the store.
+    // The v0.13.3 guard that ignored txt-less results discarded valid address changes.
+    private async rebindIfMoved(discoveryResult: any, trigger: string) {
+        if (Homey.env.NODE_ENV === 'development') {
+            this.log(`discovery (${trigger}):\n`, discoveryResult);
+        }
+        const oldAddress = this.getStoreValue('address');
+        const address: string | undefined = discoveryResult && discoveryResult.address;
+        if (!address || address === oldAddress) {
             return;
         }
-        const address: string = discoveryResult.address
-        await this.setStoreValue('address', address)
-        this.apiClient = new ApiClient(address, discoveryResult.port, discoveryResult.txt.path, this.apiEndpoints);
-        this.log(`updated ${this.getName()} IP address to ${address}`)
+        try {
+            await this.setStoreValue('address', address);
+            const port = discoveryResult.port || this.getStoreValue('port');
+            const path = discoveryResult.txt ? discoveryResult.txt.path : this.getStoreValue('path');
+            this.apiClient = new ApiClient(address, port, path, this.apiEndpoints);
+            this.log(`rebound ${this.getName()} via discovery (${trigger}): ${oldAddress} -> ${address}`);
+        } catch (error) {
+            // a discovery hook must never throw into Homey's event delivery
+            this.error(`failed to rebind ${this.getName()} to ${address}:`, error);
+        }
     }
 
     async onDeleted() {
