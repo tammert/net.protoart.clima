@@ -103,5 +103,8 @@
   },
   "0.13.3": {
     "en": "Operating-mode fixes: setting a mode no longer forces the unit on, and the 'Off' option is removed from the Mitsubishi Heavy Industries mode picker; the temperature tile no longer shows a reading from a disconnected temperature sensor; device pairing is no longer emptied by a single malformed discovery result; device communication switched to Node's built-in fetch, and app updates now require Homey 12.9 or newer (installs on older Homey versions keep working at their current version); devices stay available when firmware reports a mode, fan speed, vane position or preset value the app does not know yet (the tile keeps its last known value and the raw value is logged)."
+  },
+  "0.13.4": {
+    "en": "Devices now automatically find their ClimateControl module again after a wifi dropout or router change, instead of staying unavailable until you re-pair it"
   }
 }
