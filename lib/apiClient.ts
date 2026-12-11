@@ -1,4 +1,4 @@
-import {boolToOnOff} from "./utils";
+import {boolToOnOff, basicAuthHeader} from "./utils";
 
 // Generic
 export interface Sensor {
@@ -249,15 +249,21 @@ const REQUEST_TIMEOUT_MS = 5000;
 class ApiClient {
     private readonly apiUrl: string;
     private readonly apiEndpoints: ApiEndpoints;
+    // set only when a module password is configured; passed to every request below
+    private readonly authHeaders?: Record<string, string>
 
-    constructor(private readonly address: string, private readonly port: number, private readonly path: string, private readonly endpoints: ApiEndpoints) {
+    constructor(private readonly address: string, private readonly port: number, private readonly path: string, private readonly endpoints: ApiEndpoints, password?: string) {
         this.apiUrl = `http://${this.address}:${this.port || 80}${this.path || '/control'}`;
         this.apiEndpoints = this.endpoints;
+        const auth = basicAuthHeader(password);
+        if (auth) {
+            this.authHeaders = { Authorization: auth };
+        }
     }
 
     async getStatus<T>(): Promise<T> {
         try {
-            const response = await fetch(this.apiUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+            const response = await fetch(this.apiUrl, { headers: this.authHeaders, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
@@ -280,7 +286,7 @@ class ApiClient {
             url.searchParams.append('cmd', 'heatpump');
             url.searchParams.append(endpoint, valStr);
 
-            const response = await fetch(url.toString(), { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+            const response = await fetch(url.toString(), { headers: this.authHeaders, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
@@ -371,7 +377,7 @@ class ApiClient {
             const url = new URL(this.apiUrl);
             url.searchParams.append('cmd', 'restart');
 
-            const response = await fetch(url.toString(), { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+            const response = await fetch(url.toString(), { headers: this.authHeaders, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
