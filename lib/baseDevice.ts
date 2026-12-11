@@ -25,7 +25,7 @@ abstract class ClimateControlDevice extends Homey.Device {
         this.log('device address:', `${address}:${port}${path}`);
 
         // Initialize API client
-        this.apiClient = new ApiClient(address, port, path, this.apiEndpoints);
+        this.apiClient = new ApiClient(address, port, path, this.apiEndpoints, this.getSetting('password'));
 
         // onoff
         this.registerCapabilityListener('onoff', async (value: boolean) => {
@@ -130,6 +130,15 @@ abstract class ClimateControlDevice extends Homey.Device {
             const opts = this.getCapabilityOptions("target_temperature")
             opts.step = newSettings["temperature_step_size"];
             await this.setCapabilityOptions("target_temperature", opts);
+        }
+        if (changedKeys.includes("password")) {
+            this.apiClient = new ApiClient(this.getStoreValue('address'), this.getStoreValue('port'), this.getStoreValue('path'), this.apiEndpoints, String(newSettings["password"] ?? ''));
+            try {
+                // instant feedback in the settings UI instead of a silent unavailable
+                await this.apiClient.getStatus();
+            } catch (error) {
+                return `failed to connect with that password: ${error instanceof Error ? error.message : error}`;
+            }
         }
     }
 
@@ -259,7 +268,7 @@ abstract class ClimateControlDevice extends Homey.Device {
             await this.setStoreValue('address', address);
             const port = discoveryResult.port || this.getStoreValue('port');
             const path = discoveryResult.txt ? discoveryResult.txt.path : this.getStoreValue('path');
-            this.apiClient = new ApiClient(address, port, path, this.apiEndpoints);
+            this.apiClient = new ApiClient(address, port, path, this.apiEndpoints, this.getSetting('password'));
             this.log(`rebound ${this.getName()} via discovery (${trigger}): ${oldAddress} -> ${address}`);
         } catch (error) {
             // a discovery hook must never throw into Homey's event delivery

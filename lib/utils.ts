@@ -24,6 +24,16 @@ export function boolToOnOff(value: boolean): string {
     return value ? "on" : "off";
 }
 
+// Firmware 3.6.2+ lets the owner password-protect the module's web page AND HTTP API.
+// Live-probed on 3.6.5: the API accepts 'Authorization: Basic base64(":" + password)'
+// on read and write paths and ignores the username half, so one password field suffices.
+export function basicAuthHeader(password: unknown): string | undefined {
+    if (typeof password !== 'string' || password === '') {
+        return undefined;
+    }
+    return `Basic ${Buffer.from(':' + password).toString('base64')}`;
+}
+
 // tinp names which temperature input the unit controls against. Published as an enum, so
 // only observed vendor values may reach setCapabilityValue: an id outside the declared
 // values THROWS, and the poll-level catch would mark the whole device unavailable.

@@ -2,7 +2,7 @@
 // Run with `npm test` (compiles TypeScript to .homeybuild first).
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { toTinpEnumValue, toBoolean, modelMatchesBrand, toPairDeviceList } = require('../.homeybuild/lib/utils.js');
+const { toTinpEnumValue, toBoolean, modelMatchesBrand, toPairDeviceList, basicAuthHeader } = require('../.homeybuild/lib/utils.js');
 const ApiClient = require('../.homeybuild/lib/apiClient.js').default;
 
 test('toBoolean accepts only the documented truthy values', () => {
@@ -128,4 +128,41 @@ test('apiClient uses the built-in fetch with a hard timeout on every request', (
     const timeouts = src.match(/AbortSignal\.timeout\(REQUEST_TIMEOUT_MS\)/g) || [];
     assert.ok(fetchCalls.length >= 3, `expected at least the 3 device request sites, saw ${fetchCalls.length}`);
     assert.strictEqual(timeouts.length, fetchCalls.length, 'every fetch call site must carry AbortSignal.timeout(REQUEST_TIMEOUT_MS)');
+});
+
+test('basicAuthHeader encodes password-only Basic auth and skips when unset', () => {
+    // wire format proven live on FW 3.6.5: Basic base64(":" + password), username ignored
+    assert.strictEqual(basicAuthHeader('hunter2'), 'Basic ' + Buffer.from(':hunter2').toString('base64'));
+    assert.strictEqual(basicAuthHeader(undefined), undefined);
+    assert.strictEqual(basicAuthHeader(''), undefined);
+    assert.strictEqual(basicAuthHeader(42), undefined);
+});
+
+test('ApiClient attaches the Basic header to all three request paths only when a password is set', async () => {
+    const calls = [];
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = async (url, opts) => {
+        calls.push({ url: String(url), headers: (opts && opts.headers) || {} });
+        return { ok: true, json: async () => ({}) };
+    };
+    try {
+        const authed = new ApiClient('127.0.0.1', 80, '/control', { power: 'power' }, 'hunter2');
+        await authed.getStatus();
+        await authed.setPower(true);
+        await authed.restart();
+        const open = new ApiClient('127.0.0.1', 80, '/control', { power: 'power' }, undefined);
+        await open.getStatus();
+        await open.setPower(true);
+        await open.restart();
+    } finally {
+        globalThis.fetch = realFetch;
+    }
+    const expected = 'Basic ' + Buffer.from(':hunter2').toString('base64');
+    assert.strictEqual(calls.length, 6);
+    for (const call of calls.slice(0, 3)) {
+        assert.strictEqual(call.headers.Authorization, expected, `password-protected request lost its header: ${call.url}`);
+    }
+    for (const call of calls.slice(3)) {
+        assert.strictEqual(call.headers.Authorization, undefined, `unprotected module must not send a header: ${call.url}`);
+    }
 });

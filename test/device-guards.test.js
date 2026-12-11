@@ -63,7 +63,31 @@ test('all three discovery address events rebind a stale device address', () => {
     }
     // the shared handler persists and rebuilds from the discovery result address
     assert.match(base, /await this\.setStoreValue\('address', address\);/);
-    assert.match(base, /new ApiClient\(address, port, path, this\.apiEndpoints\)/);
+    assert.match(base, /new ApiClient\(address, port, path, this\.apiEndpoints, this\.getSetting\('password'\)\)/);
     // the v0.13.3 txt guard that discarded address-bearing results is gone (spec C3)
     assert.doesNotMatch(base, /if \(!discoveryResult\.txt\) \{/);
+});
+test('module password reaches every request path and survives settings changes', () => {
+    const api = src('lib/apiClient.ts');
+    // all three fetch sites attach the (possibly undefined) auth header object
+    const fetches = api.match(/await fetch\(.*/g) || [];
+    assert.strictEqual(fetches.length, 3, `expected 3 fetch call sites, saw ${fetches.length}`);
+    for (const f of fetches) {
+        assert.match(f, /headers: this\.authHeaders/);
+        assert.match(f, /AbortSignal\.timeout\(REQUEST_TIMEOUT_MS\)/);
+    }
+    const base = src('lib/baseDevice.ts');
+    // both construction sites (onInit + discovery rebind) keep the password (spec C4)
+    const wired = (base.match(/new ApiClient\(address, port, path, this\.apiEndpoints, this\.getSetting\('password'\)\)/g) || []).length;
+    assert.strictEqual(wired, 2, 'both ApiClient construction sites must pass getSetting(password)');
+    // a settings change rebuilds the client and verifies immediately (spec C5)
+    assert.match(base, /changedKeys\.includes\("password"\)/);
+    assert.match(base, /new ApiClient\(this\.getStoreValue\('address'\), this\.getStoreValue\('port'\), this\.getStoreValue\('path'\), this\.apiEndpoints, String\(newSettings\["password"\] \?\? ''\)\)/);
+    assert.match(base, /failed to connect with that password/);
+    // every driver exposes the optional password field (spec C1)
+    for (const brand of ['lg', 'mitsubishi_electric', 'mitsubishi_heavy_industries', 'mitsubishi_heavy_industries_xy', 'panasonic']) {
+        const settings = JSON.parse(src(`drivers/${brand}/driver.settings.compose.json`));
+        const pw = settings.find((s) => s.id === 'password');
+        assert.ok(pw && pw.type === 'password', `${brand} must expose a password setting`);
+    }
 });
