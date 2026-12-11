@@ -50,6 +50,20 @@ test('outside-temperature guards match each brand capture behaviour', () => {
     assert.doesNotMatch(src('drivers/panasonic/device.ts'), /status\.heatpump\.oper \|\|/);
 });
 
-test('address-change callback skips results without a txt block', () => {
-    assert.match(src('lib/baseDevice.ts'), /if \(!discoveryResult\.txt\) \{/);
+test('all three discovery address events rebind a stale device address', () => {
+    const base = src('lib/baseDevice.ts');
+    // SDK Device hooks: AddressChanged alone misses the restart/wifi-drop re-finds
+    for (const [hook, trigger] of [
+        ['onDiscoveryAvailable', 'available'],
+        ['onDiscoveryAddressChanged', 'address-changed'],
+        ['onDiscoveryLastSeenChanged', 'last-seen-changed'],
+    ]) {
+        assert.match(base, new RegExp(`async ${hook}\\(discoveryResult: any\\)`), `missing ${hook}`);
+        assert.match(base, new RegExp(`await this\\.rebindIfMoved\\(discoveryResult, '${trigger}'\\);`), `${hook} must delegate with trigger '${trigger}'`);
+    }
+    // the shared handler persists and rebuilds from the discovery result address
+    assert.match(base, /await this\.setStoreValue\('address', address\);/);
+    assert.match(base, /new ApiClient\(address, port, path, this\.apiEndpoints\)/);
+    // the v0.13.3 txt guard that discarded address-bearing results is gone (spec C3)
+    assert.doesNotMatch(base, /if \(!discoveryResult\.txt\) \{/);
 });
