@@ -134,10 +134,12 @@ abstract class ClimateControlDevice extends Homey.Device {
         if (changedKeys.includes("password")) {
             this.apiClient = new ApiClient(this.getStoreValue('address'), this.getStoreValue('port'), this.getStoreValue('path'), this.apiEndpoints, String(newSettings["password"] ?? ''));
             try {
-                // instant feedback in the settings UI instead of a silent unavailable
                 await this.apiClient.getStatus();
             } catch (error) {
-                return `failed to connect with that password: ${error instanceof Error ? error.message : error}`;
+                // throw = shown to the user AND leaves the setting unsaved (docs); a returned
+                // string is silently ignored on Homey 13.6 (owner live test 2026-12-12)
+                this.apiClient = new ApiClient(this.getStoreValue('address'), this.getStoreValue('port'), this.getStoreValue('path'), this.apiEndpoints, String(oldSettings["password"] ?? ''));
+                throw new Error(`failed to connect with that password: ${error instanceof Error ? error.message : error}`);
             }
         }
     }

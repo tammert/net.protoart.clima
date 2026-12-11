@@ -83,7 +83,8 @@ test('module password reaches every request path and survives settings changes',
     // a settings change rebuilds the client and verifies immediately (spec C5)
     assert.match(base, /changedKeys\.includes\("password"\)/);
     assert.match(base, /new ApiClient\(this\.getStoreValue\('address'\), this\.getStoreValue\('port'\), this\.getStoreValue\('path'\), this\.apiEndpoints, String\(newSettings\["password"\] \?\? ''\)\)/);
-    assert.match(base, /failed to connect with that password/);
+    assert.match(base, /throw new Error\(`failed to connect with that password: /);
+    assert.match(base, /String\(oldSettings\["password"\] \?\? ''\)\);/);
     // every driver exposes the optional password field (spec C1)
     for (const brand of ['lg', 'mitsubishi_electric', 'mitsubishi_heavy_industries', 'mitsubishi_heavy_industries_xy', 'panasonic']) {
         const settings = JSON.parse(src(`drivers/${brand}/driver.settings.compose.json`));
