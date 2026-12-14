@@ -109,5 +109,8 @@
   },
   "0.13.5": {
     "en": "Support ClimateControl modules that have their own password set (firmware 3.6.2 and up) via a new optional password setting in device advanced settings"
+  },
+  "0.13.6": {
+    "en": "Device tiles no longer flip to 'unavailable' on a single module hiccup; slow responses after idle now succeed, and the device is still marked offline after 3 consecutive failed updates"
   }
 }
