@@ -244,7 +244,9 @@ export interface ApiEndpoints {
 }
 
 // a dead module at a stale IP must not hang the poll loop: every request carries a hard AbortSignal.timeout cap
-const REQUEST_TIMEOUT_MS = 5000;
+// 5 s cut off real answers: the module needs several seconds to respond after idle wake
+// (observed 3.2 s success next to a >5 s timeout in diagnostics report bfbf88de, Dec 2026)
+const REQUEST_TIMEOUT_MS = 15000;
 
 class ApiClient {
     private readonly apiUrl: string;

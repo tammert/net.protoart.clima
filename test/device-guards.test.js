@@ -92,3 +92,25 @@ test('module password reaches every request path and survives settings changes',
         assert.ok(pw && pw.type === 'password', `${brand} must expose a password setting`);
     }
 });
+
+test('a single poll timeout cannot mark the device unavailable (3-strike gate)', () => {
+    // 15 s request budget: the module wakes from idle slower than the old 5 s cap allowed
+    // (diagnostics report bfbf88de: a 3.2 s success next to a >5 s timeout)
+    assert.match(src('lib/apiClient.ts'), /const REQUEST_TIMEOUT_MS = 15000;/);
+    const base = src('lib/baseDevice.ts');
+    // consecutive failures are counted, and only the 3rd marks the device unavailable
+    assert.match(base, /private pollFailures = 0;/);
+    assert.match(base, /this\.pollFailures \+= 1;/);
+    assert.match(base, /if \(this\.pollFailures >= 3\) \{\s*\n\s*await this\.setUnavailable\(/);
+    // every failure still lands in the error log with the running count
+    assert.match(base, /failed to update status \(\$\{this\.pollFailures\} consecutive\)/);
+    // a successful status pass resets the counter right before the device is set available
+    assert.match(base, /this\.pollFailures = 0;\s*\n\s*await this\.setAvailable\(\);/);
+    // no poll-path catch marks unavailable directly anymore; all delegate to the base gate
+    assert.doesNotMatch(base, /this\.error\('failed to update status:', error\);/);
+    for (const brand of ['lg', 'mitsubishi_electric', 'mitsubishi_heavy_industries', 'mitsubishi_heavy_industries_xy', 'panasonic']) {
+        const s = src(`drivers/${brand}/device.ts`);
+        assert.match(s, /await this\.reportPollFailure\(error\);/, `${brand} poll catch must delegate to reportPollFailure`);
+        assert.doesNotMatch(s, /setUnavailable/, `${brand} must not call setUnavailable directly`);
+    }
+});
