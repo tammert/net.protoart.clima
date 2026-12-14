@@ -30,8 +30,7 @@ module.exports = class MitsubishiHeavyIndustriesXyDevice extends ClimateControlD
             // brand-specific capabilities
             await this.publishEnum(`${this.brand}_vane_mode`, status.heatpump.vane);
         } catch (error) {
-            this.error('failed to update status:', error);
-            await this.setUnavailable(error instanceof Error ? error.message : "Unknown error");
+            await this.reportPollFailure(error);
         }
     }
 };

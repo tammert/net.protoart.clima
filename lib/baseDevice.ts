@@ -7,6 +7,7 @@ abstract class ClimateControlDevice extends Homey.Device {
     protected apiEndpoints!: ApiEndpoints
     protected brand!: string
     protected pollingInterval!: NodeJS.Timeout;
+    private pollFailures = 0;
 
     async onInit() {
         // generate brand-specific names for the capabilities
@@ -183,6 +184,17 @@ abstract class ClimateControlDevice extends Homey.Device {
         }
     }
 
+    // A single timeout must not mark the whole device unavailable: the module often stalls
+    // several seconds on wake from idle (diagnostics report bfbf88de, Dec 2026). Gate on 3
+    // consecutive failed status updates; every failure still lands in the error log.
+    protected async reportPollFailure(error: unknown) {
+        this.pollFailures += 1;
+        this.error(`failed to update status (${this.pollFailures} consecutive):`, error);
+        if (this.pollFailures >= 3) {
+            await this.setUnavailable(error instanceof Error ? error.message : 'unknown error');
+        }
+    }
+
     async updateStatusBase(status: any) {
         if (Homey.env.NODE_ENV === 'development') {
             this.log('status received:\n', status);
@@ -231,10 +243,10 @@ abstract class ClimateControlDevice extends Homey.Device {
                 await this.setCapabilityValue('measure_battery', status.sensor.thermometer.batt);
             }
 
+            this.pollFailures = 0;
             await this.setAvailable();
         } catch (error) {
-            this.error('failed to update status:', error);
-            await this.setUnavailable(error instanceof Error ? error.message : 'unknown error');
+            await this.reportPollFailure(error);
         }
     }
 
