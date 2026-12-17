@@ -112,5 +112,8 @@
   },
   "0.13.6": {
     "en": "Device tiles no longer flip to 'unavailable' on a single module hiccup; slow responses after idle now succeed, and the device is still marked offline after 3 consecutive failed updates"
+  },
+  "0.13.7": {
+    "en": "LG: fixed devices that do not report a pipe-middle temperature going unavailable every update; that sensor now shows a dash instead of 0 °C"
   }
 }
