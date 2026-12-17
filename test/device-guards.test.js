@@ -114,3 +114,10 @@ test('a single poll timeout cannot mark the device unavailable (3-strike gate)',
         assert.doesNotMatch(s, /setUnavailable/, `${brand} must not call setUnavailable directly`);
     }
 });
+
+test('a pipe temperature the unit does not report cannot break the LG poll', () => {
+    // '-' is the unit's own fill for a pipe-middle temp it has no reading for; publishing it
+    // raw threw every poll and killed every publish that follows it, so only a real number
+    // goes to Homey (null renders as a dash instead of a stale value)
+    assert.match(src('drivers/lg/device.ts'), /await this\.setCapabilityValue\('measure_temperature\.pipe_mid', typeof status\.heatpump\.op\.tpipemid === 'number' \? status\.heatpump\.op\.tpipemid : null\);/);
+});

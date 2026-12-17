@@ -46,7 +46,8 @@ module.exports = class LGDevice extends ClimateControlDevice {
             // brand-specific capabilities
             await this.publishEnum(`${this.brand}_vane_mode`, status.heatpump.vane1);
             await this.setCapabilityValue(`${this.brand}_defrost_active`, toBoolean(status.heatpump.op.defrost));
-            await this.setCapabilityValue('measure_temperature.pipe_mid', status.heatpump.op.tpipemid);
+            // '-' means the unit has no pipe-middle temp; publish null so the tile shows a dash, not a stale 0
+            await this.setCapabilityValue('measure_temperature.pipe_mid', typeof status.heatpump.op.tpipemid === 'number' ? status.heatpump.op.tpipemid : null);
             await this.setCapabilityValue(`${this.brand}_autodry`, toBoolean(status.heatpump.autodry));
             await this.setCapabilityValue(`${this.brand}_purifier`, toBoolean(status.heatpump.purifier));
             await this.setCapabilityValue(`${this.brand}_energy_saving`, toBoolean(status.heatpump.energy_saving));
