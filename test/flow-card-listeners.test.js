@@ -64,23 +64,35 @@ test('all temperature-input definitions expose external_api', () => {
         mhi_xy: 'mitsubishi_heavy_industries_xy',
         pana: 'panasonic',
     };
-    for (const [brand, driver] of Object.entries(drivers)) {
+    const expectedInventory = Object.entries(drivers).flatMap(([brand, driver]) => [
+        { driver, card: `${brand}_tinp_changed`, arg: `${brand}_tinp`, type: 'dropdown', externalApi: true },
+        { driver, card: `${brand}_tinp_is`, arg: `${brand}_tinp`, type: 'dropdown', externalApi: true },
+    ]);
+    for (const brand of Object.keys(drivers)) {
         const capability = JSON.parse(read(`.homeycompose/capabilities/${brand}_tinp.json`));
         assert.ok(capability.values.some(value => value.id === 'external_api'),
             `${brand}_tinp capability must declare external_api`);
+    }
 
+    const actualInventory = [];
+    for (const driver of Object.values(drivers)) {
         const compose = JSON.parse(read(`drivers/${driver}/driver.flow.compose.json`));
         for (const kind of ['triggers', 'conditions', 'actions']) {
             for (const card of compose[kind] || []) {
                 for (const arg of card.args || []) {
-                    if (arg.name !== `${brand}_tinp`) continue;
-                    assert.strictEqual(arg.type, 'dropdown', `${card.id} temperature-input arg must be a dropdown`);
-                    assert.ok(arg.values.some(value => value.id === 'external_api'),
-                        `${card.id} must declare external_api`);
+                    if (!arg.name || !arg.name.endsWith('_tinp')) continue;
+                    actualInventory.push({
+                        driver,
+                        card: card.id,
+                        arg: arg.name,
+                        type: arg.type,
+                        externalApi: (arg.values || []).some(value => value.id === 'external_api'),
+                    });
                 }
             }
         }
     }
+    assert.deepStrictEqual(actualInventory, expectedInventory);
 });
 
 test('battery/humidity lifecycle gate excludes the "-" sentinel like the write gate', () => {
