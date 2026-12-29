@@ -160,13 +160,53 @@ test('Daikin start path publishes the complete documented payload and canonical 
         humidity: 45,
     });
     assert.deepStrictEqual(device.removed, []);
-    assert.ok(device.added.includes('daikin_compressor_frequency'));
+    assert.deepStrictEqual(
+        device.added.filter(capability => !['measure_battery', 'measure_humidity'].includes(capability)),
+        [
+            'daikin_operating_mode',
+            'daikin_fan_speed',
+            'daikin_vane_mode',
+            'daikin_wide_vane_mode',
+            'daikin_eco',
+            'daikin_streamer',
+            'daikin_preset',
+            'daikin_tinp',
+            'daikin_compressor_frequency',
+            'measure_temperature.outside',
+            'measure_temperature.return_air',
+            'measure_temperature.pipe_mid',
+            'measure_temperature.control',
+            'measure_power',
+        ],
+    );
     assert.ok(device.listeners.daikin_eco);
     assert.ok(device.listeners.daikin_streamer);
     assert.ok(device.listeners.daikin_preset);
     assert.strictEqual(device.listeners.daikin_tinp, undefined);
     assert.strictEqual(device.apiEndpoints.tinp, undefined);
     assert.strictEqual(device.available, true);
+});
+
+test('Daikin capability listeners use the vendor API methods', async () => {
+    const { device } = await startDevice(completePayload());
+    const calls = [];
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = async (url) => {
+        calls.push(String(url));
+        return { ok: true };
+    };
+    try {
+        await device.listeners.daikin_eco(true);
+        await device.listeners.daikin_streamer(false);
+        await device.listeners.daikin_preset('comfort');
+    } finally {
+        globalThis.fetch = realFetch;
+    }
+    assert.deepStrictEqual(calls, [
+        'http://127.0.0.1/control?cmd=heatpump&eco=on',
+        'http://127.0.0.1/control?cmd=heatpump&streamer=off',
+        'http://127.0.0.1/control?cmd=heatpump&preset=comfort',
+    ]);
 });
 
 test('Daikin start path publishes null for invalid numbers and skips unknown enums', async () => {

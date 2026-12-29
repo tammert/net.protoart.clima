@@ -173,6 +173,7 @@ test('Daikin flow cards pair with listeners and declare the approved values', ()
     }
     assert.deepStrictEqual(actual.map(card => card.id).sort(), expected.map(card => card.id).sort());
     const tinpCapability = JSON.parse(read('.homeycompose/capabilities/daikin_tinp.json'));
+    assert.deepStrictEqual(tinpCapability.values.map(value => value.id), enumGroups.tinp);
     assert.strictEqual(tinpCapability.uiComponent, 'sensor');
     assert.strictEqual(tinpCapability.setable, false);
     assert.ok(!actual.some(card => card.id === 'daikin_tinp_set'));
@@ -180,6 +181,7 @@ test('Daikin flow cards pair with listeners and declare the approved values', ()
     for (const wanted of expected) {
         const card = actual.find(candidate => candidate.id === wanted.id);
         assert.ok(card, `missing ${wanted.id}`);
+        assert.strictEqual(card.kind, wanted.kind, `${wanted.id} must be a ${wanted.kind} card`);
         if (wanted.values) {
             const arg = (card.args || []).find(arg => arg.name === wanted.capability);
             assert.ok(arg, `${wanted.id} must declare ${wanted.capability}`);
