@@ -15,7 +15,7 @@ test('toBoolean accepts only the documented truthy values', () => {
 });
 
 test('toTinpEnumValue passes the observed vendor values through unchanged', () => {
-    for (const value of ['internal', 'wireless', 'external']) {
+    for (const value of ['internal', 'wireless', 'external', 'external_api']) {
         assert.strictEqual(toTinpEnumValue(value), value, `${value} should pass through as itself`);
     }
 });

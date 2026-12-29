@@ -56,6 +56,33 @@ test('Panasonic preset cards have listeners with the declared dropdown arg', () 
     assert.strictEqual(presetCards, 3, 'expected exactly 3 pana_preset cards in compose');
 });
 
+test('all temperature-input definitions expose external_api', () => {
+    const drivers = {
+        lg: 'lg',
+        me: 'mitsubishi_electric',
+        mhi: 'mitsubishi_heavy_industries',
+        mhi_xy: 'mitsubishi_heavy_industries_xy',
+        pana: 'panasonic',
+    };
+    for (const [brand, driver] of Object.entries(drivers)) {
+        const capability = JSON.parse(read(`.homeycompose/capabilities/${brand}_tinp.json`));
+        assert.ok(capability.values.some(value => value.id === 'external_api'),
+            `${brand}_tinp capability must declare external_api`);
+
+        const compose = JSON.parse(read(`drivers/${driver}/driver.flow.compose.json`));
+        for (const kind of ['triggers', 'conditions', 'actions']) {
+            for (const card of compose[kind] || []) {
+                for (const arg of card.args || []) {
+                    if (arg.name !== `${brand}_tinp`) continue;
+                    assert.strictEqual(arg.type, 'dropdown', `${card.id} temperature-input arg must be a dropdown`);
+                    assert.ok(arg.values.some(value => value.id === 'external_api'),
+                        `${card.id} must declare external_api`);
+                }
+            }
+        }
+    }
+});
+
 test('battery/humidity lifecycle gate excludes the "-" sentinel like the write gate', () => {
     const src = read('lib/baseDevice.ts');
     // Pin the exact gate that guards the addCapability block: the pre-fix gate was

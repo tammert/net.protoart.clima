@@ -12,7 +12,8 @@
           "values": [
             {"id": "internal", "title": {"en": "Internal"}},
             {"id": "wireless", "title": {"en": "Wireless"}},
-            {"id": "external", "title": {"en": "External"}}
+            {"id": "external", "title": {"en": "External"}},
+            {"id": "external_api", "title": {"en": "External API"}}
           ]
         }
       ],
@@ -143,7 +144,8 @@
           "values": [
             {"id": "internal", "title": {"en": "Internal"}},
             {"id": "wireless", "title": {"en": "Wireless"}},
-            {"id": "external", "title": {"en": "External"}}
+            {"id": "external", "title": {"en": "External"}},
+            {"id": "external_api", "title": {"en": "External API"}}
           ]
         }
       ]
