@@ -14,6 +14,7 @@ test('Daikin API client emits the vendor HTTP contract', async () => {
         eco: 'eco',
         streamer: 'streamer',
         preset: 'preset',
+        tinp: 'tinp',
         remote_temperature: 'remote_temperature',
     };
     const calls = [];
@@ -33,6 +34,7 @@ test('Daikin API client emits the vendor HTTP contract', async () => {
         await client.setEco(true);
         await client.setStreamer(false);
         await client.setPreset('comfort');
+        await client.setTinp('external_api');
         await client.setRemoteTemperature(20);
         await client.restart();
     } finally {
@@ -49,6 +51,7 @@ test('Daikin API client emits the vendor HTTP contract', async () => {
         'http://127.0.0.1/control?cmd=heatpump&eco=on',
         'http://127.0.0.1/control?cmd=heatpump&streamer=off',
         'http://127.0.0.1/control?cmd=heatpump&preset=comfort',
+        'http://127.0.0.1/control?cmd=heatpump&tinp=external_api',
         'http://127.0.0.1/control?cmd=heatpump&remote_temperature=20',
         'http://127.0.0.1/control?cmd=restart',
     ]);

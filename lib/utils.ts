@@ -54,6 +54,7 @@ const MODEL_CLAIMS: { [brand: string]: { prefix: string; not?: string[] } } = {
     mhi:    { prefix: 'MHI_', not: ['MHI_XY_'] },
     mhi_xy: { prefix: 'MHI_XY_' },
     pana:   { prefix: 'PANA_' },
+    daikin: { prefix: 'DAIKIN_S21_' },
 };
 
 export function modelMatchesBrand(brand: string, model: string): boolean {

@@ -1,0 +1,8 @@
+{
+  "type": "boolean",
+  "title": {"en": "Streamer"},
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "icon": "/assets/purifier.svg"
+}

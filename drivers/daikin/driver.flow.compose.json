@@ -1,0 +1,935 @@
+{
+  "triggers": [
+    {
+      "id": "daikin_tinp_changed",
+      "title": {
+        "en": "Temperature input has changed"
+      },
+      "titleFormatted": {
+        "en": "Temperature input has changed to [[daikin_tinp]]"
+      },
+      "args": [
+        {
+          "name": "daikin_tinp",
+          "title": {
+            "en": "Temperature input"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "internal",
+              "title": {
+                "en": "Internal"
+              }
+            },
+            {
+              "id": "wireless",
+              "title": {
+                "en": "Wireless"
+              }
+            },
+            {
+              "id": "external",
+              "title": {
+                "en": "External"
+              }
+            },
+            {
+              "id": "external_api",
+              "title": {
+                "en": "External API"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_operating_mode_changed",
+      "title": {
+        "en": "Operating mode has changed"
+      },
+      "titleFormatted": {
+        "en": "Operating mode has changed to [[daikin_operating_mode]]"
+      },
+      "args": [
+        {
+          "name": "daikin_operating_mode",
+          "title": {
+            "en": "Operating mode"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Auto"
+              }
+            },
+            {
+              "id": "cool",
+              "title": {
+                "en": "Cool"
+              }
+            },
+            {
+              "id": "fan",
+              "title": {
+                "en": "Fan"
+              }
+            },
+            {
+              "id": "dry",
+              "title": {
+                "en": "Dry"
+              }
+            },
+            {
+              "id": "heat",
+              "title": {
+                "en": "Heat"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_fan_speed_changed",
+      "title": {
+        "en": "Fan speed has changed"
+      },
+      "titleFormatted": {
+        "en": "Fan speed has changed to [[daikin_fan_speed]]"
+      },
+      "args": [
+        {
+          "name": "daikin_fan_speed",
+          "title": {
+            "en": "Fan speed"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Auto"
+              }
+            },
+            {
+              "id": "silent",
+              "title": {
+                "en": "Silent"
+              }
+            },
+            {
+              "id": "slow",
+              "title": {
+                "en": "Slow"
+              }
+            },
+            {
+              "id": "low",
+              "title": {
+                "en": "Low"
+              }
+            },
+            {
+              "id": "med",
+              "title": {
+                "en": "Medium"
+              }
+            },
+            {
+              "id": "high",
+              "title": {
+                "en": "High"
+              }
+            },
+            {
+              "id": "superhigh",
+              "title": {
+                "en": "Max"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_vane_mode_changed",
+      "title": {
+        "en": "Vane mode has changed"
+      },
+      "titleFormatted": {
+        "en": "Vane mode has changed to [[daikin_vane_mode]]"
+      },
+      "args": [
+        {
+          "name": "daikin_vane_mode",
+          "title": {
+            "en": "Vane mode"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "swing",
+              "title": {
+                "en": "Swing"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_wide_vane_mode_changed",
+      "title": {
+        "en": "Wide vane mode has changed"
+      },
+      "titleFormatted": {
+        "en": "Wide vane mode has changed to [[daikin_wide_vane_mode]]"
+      },
+      "args": [
+        {
+          "name": "daikin_wide_vane_mode",
+          "title": {
+            "en": "Wide vane mode"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "swing",
+              "title": {
+                "en": "Swing"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_preset_changed",
+      "title": {
+        "en": "Preset has changed"
+      },
+      "titleFormatted": {
+        "en": "Preset has changed to [[daikin_preset]]"
+      },
+      "args": [
+        {
+          "name": "daikin_preset",
+          "title": {
+            "en": "Preset"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "normal",
+              "title": {
+                "en": "Normal"
+              }
+            },
+            {
+              "id": "powerful",
+              "title": {
+                "en": "Powerful"
+              }
+            },
+            {
+              "id": "quiet",
+              "title": {
+                "en": "Quiet"
+              }
+            },
+            {
+              "id": "comfort",
+              "title": {
+                "en": "Comfort"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_eco_true",
+      "title": {
+        "en": "Econo turned on"
+      },
+      "titleFormatted": {
+        "en": "Econo turned on"
+      }
+    },
+    {
+      "id": "daikin_eco_false",
+      "title": {
+        "en": "Econo turned off"
+      },
+      "titleFormatted": {
+        "en": "Econo turned off"
+      }
+    },
+    {
+      "id": "daikin_streamer_true",
+      "title": {
+        "en": "Streamer turned on"
+      },
+      "titleFormatted": {
+        "en": "Streamer turned on"
+      }
+    },
+    {
+      "id": "daikin_streamer_false",
+      "title": {
+        "en": "Streamer turned off"
+      },
+      "titleFormatted": {
+        "en": "Streamer turned off"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "id": "daikin_tinp_is",
+      "title": {
+        "en": "Temperature input is"
+      },
+      "titleFormatted": {
+        "en": "Temperature input !{{is|is not}} [[daikin_tinp]]"
+      },
+      "args": [
+        {
+          "name": "daikin_tinp",
+          "title": {
+            "en": "Temperature input"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "internal",
+              "title": {
+                "en": "Internal"
+              }
+            },
+            {
+              "id": "wireless",
+              "title": {
+                "en": "Wireless"
+              }
+            },
+            {
+              "id": "external",
+              "title": {
+                "en": "External"
+              }
+            },
+            {
+              "id": "external_api",
+              "title": {
+                "en": "External API"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_operating_mode_is",
+      "title": {
+        "en": "Operating mode is"
+      },
+      "titleFormatted": {
+        "en": "Operating mode !{{is|is not}} [[daikin_operating_mode]]"
+      },
+      "args": [
+        {
+          "name": "daikin_operating_mode",
+          "title": {
+            "en": "Operating mode"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Auto"
+              }
+            },
+            {
+              "id": "cool",
+              "title": {
+                "en": "Cool"
+              }
+            },
+            {
+              "id": "fan",
+              "title": {
+                "en": "Fan"
+              }
+            },
+            {
+              "id": "dry",
+              "title": {
+                "en": "Dry"
+              }
+            },
+            {
+              "id": "heat",
+              "title": {
+                "en": "Heat"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_fan_speed_is",
+      "title": {
+        "en": "Fan speed is"
+      },
+      "titleFormatted": {
+        "en": "Fan speed !{{is|is not}} [[daikin_fan_speed]]"
+      },
+      "args": [
+        {
+          "name": "daikin_fan_speed",
+          "title": {
+            "en": "Fan speed"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Auto"
+              }
+            },
+            {
+              "id": "silent",
+              "title": {
+                "en": "Silent"
+              }
+            },
+            {
+              "id": "slow",
+              "title": {
+                "en": "Slow"
+              }
+            },
+            {
+              "id": "low",
+              "title": {
+                "en": "Low"
+              }
+            },
+            {
+              "id": "med",
+              "title": {
+                "en": "Medium"
+              }
+            },
+            {
+              "id": "high",
+              "title": {
+                "en": "High"
+              }
+            },
+            {
+              "id": "superhigh",
+              "title": {
+                "en": "Max"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_vane_mode_is",
+      "title": {
+        "en": "Vane mode is"
+      },
+      "titleFormatted": {
+        "en": "Vane mode !{{is|is not}} [[daikin_vane_mode]]"
+      },
+      "args": [
+        {
+          "name": "daikin_vane_mode",
+          "title": {
+            "en": "Vane mode"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "swing",
+              "title": {
+                "en": "Swing"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_wide_vane_mode_is",
+      "title": {
+        "en": "Wide vane mode is"
+      },
+      "titleFormatted": {
+        "en": "Wide vane mode !{{is|is not}} [[daikin_wide_vane_mode]]"
+      },
+      "args": [
+        {
+          "name": "daikin_wide_vane_mode",
+          "title": {
+            "en": "Wide vane mode"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "swing",
+              "title": {
+                "en": "Swing"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_preset_is",
+      "title": {
+        "en": "Preset is"
+      },
+      "titleFormatted": {
+        "en": "Preset !{{is|is not}} [[daikin_preset]]"
+      },
+      "args": [
+        {
+          "name": "daikin_preset",
+          "title": {
+            "en": "Preset"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "normal",
+              "title": {
+                "en": "Normal"
+              }
+            },
+            {
+              "id": "powerful",
+              "title": {
+                "en": "Powerful"
+              }
+            },
+            {
+              "id": "quiet",
+              "title": {
+                "en": "Quiet"
+              }
+            },
+            {
+              "id": "comfort",
+              "title": {
+                "en": "Comfort"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_eco_is",
+      "title": {
+        "en": "Econo is"
+      },
+      "titleFormatted": {
+        "en": "Econo !{{is|is not}} on"
+      }
+    },
+    {
+      "id": "daikin_streamer_is",
+      "title": {
+        "en": "Streamer is"
+      },
+      "titleFormatted": {
+        "en": "Streamer !{{is|is not}} on"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "daikin_tinp_set",
+      "title": {
+        "en": "Set temperature input"
+      },
+      "titleFormatted": {
+        "en": "Set temperature input to [[daikin_tinp]]"
+      },
+      "args": [
+        {
+          "name": "daikin_tinp",
+          "title": {
+            "en": "Temperature input"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "internal",
+              "title": {
+                "en": "Internal"
+              }
+            },
+            {
+              "id": "wireless",
+              "title": {
+                "en": "Wireless"
+              }
+            },
+            {
+              "id": "external",
+              "title": {
+                "en": "External"
+              }
+            },
+            {
+              "id": "external_api",
+              "title": {
+                "en": "External API"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_operating_mode_set",
+      "title": {
+        "en": "Set operating mode"
+      },
+      "titleFormatted": {
+        "en": "Set operating mode to [[daikin_operating_mode]]"
+      },
+      "args": [
+        {
+          "name": "daikin_operating_mode",
+          "title": {
+            "en": "Operating mode"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Auto"
+              }
+            },
+            {
+              "id": "cool",
+              "title": {
+                "en": "Cool"
+              }
+            },
+            {
+              "id": "fan",
+              "title": {
+                "en": "Fan"
+              }
+            },
+            {
+              "id": "dry",
+              "title": {
+                "en": "Dry"
+              }
+            },
+            {
+              "id": "heat",
+              "title": {
+                "en": "Heat"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_fan_speed_set",
+      "title": {
+        "en": "Set fan speed"
+      },
+      "titleFormatted": {
+        "en": "Set fan speed to [[daikin_fan_speed]]"
+      },
+      "args": [
+        {
+          "name": "daikin_fan_speed",
+          "title": {
+            "en": "Fan speed"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Auto"
+              }
+            },
+            {
+              "id": "silent",
+              "title": {
+                "en": "Silent"
+              }
+            },
+            {
+              "id": "slow",
+              "title": {
+                "en": "Slow"
+              }
+            },
+            {
+              "id": "low",
+              "title": {
+                "en": "Low"
+              }
+            },
+            {
+              "id": "med",
+              "title": {
+                "en": "Medium"
+              }
+            },
+            {
+              "id": "high",
+              "title": {
+                "en": "High"
+              }
+            },
+            {
+              "id": "superhigh",
+              "title": {
+                "en": "Max"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_vane_mode_set",
+      "title": {
+        "en": "Set vane mode"
+      },
+      "titleFormatted": {
+        "en": "Set vane mode to [[daikin_vane_mode]]"
+      },
+      "args": [
+        {
+          "name": "daikin_vane_mode",
+          "title": {
+            "en": "Vane mode"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "swing",
+              "title": {
+                "en": "Swing"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_wide_vane_mode_set",
+      "title": {
+        "en": "Set wide vane mode"
+      },
+      "titleFormatted": {
+        "en": "Set wide vane mode to [[daikin_wide_vane_mode]]"
+      },
+      "args": [
+        {
+          "name": "daikin_wide_vane_mode",
+          "title": {
+            "en": "Wide vane mode"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "off",
+              "title": {
+                "en": "Off"
+              }
+            },
+            {
+              "id": "swing",
+              "title": {
+                "en": "Swing"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_preset_set",
+      "title": {
+        "en": "Set preset"
+      },
+      "titleFormatted": {
+        "en": "Set preset to [[daikin_preset]]"
+      },
+      "args": [
+        {
+          "name": "daikin_preset",
+          "title": {
+            "en": "Preset"
+          },
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "normal",
+              "title": {
+                "en": "Normal"
+              }
+            },
+            {
+              "id": "powerful",
+              "title": {
+                "en": "Powerful"
+              }
+            },
+            {
+              "id": "quiet",
+              "title": {
+                "en": "Quiet"
+              }
+            },
+            {
+              "id": "comfort",
+              "title": {
+                "en": "Comfort"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daikin_eco_set",
+      "title": {
+        "en": "Set Econo"
+      },
+      "titleFormatted": {
+        "en": "Set Econo to [[boolean]]"
+      },
+      "args": [
+        {
+          "name": "boolean",
+          "title": {
+            "en": "Boolean"
+          },
+          "type": "checkbox"
+        }
+      ]
+    },
+    {
+      "id": "daikin_streamer_set",
+      "title": {
+        "en": "Set Streamer"
+      },
+      "titleFormatted": {
+        "en": "Set Streamer to [[boolean]]"
+      },
+      "args": [
+        {
+          "name": "boolean",
+          "title": {
+            "en": "Boolean"
+          },
+          "type": "checkbox"
+        }
+      ]
+    },
+    {
+      "id": "daikin_remote_temperature_set",
+      "title": {
+        "en": "Set remote temperature"
+      },
+      "titleFormatted": {
+        "en": "Set remote temperature to [[remote_temperature]]"
+      },
+      "args": [
+        {
+          "name": "remote_temperature",
+          "title": {
+            "en": "Remote temperature"
+          },
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "daikin_restart",
+      "title": {
+        "en": "Restart ClimateControl"
+      },
+      "titleFormatted": {
+        "en": "Restart ClimateControl"
+      }
+    }
+  ]
+}
