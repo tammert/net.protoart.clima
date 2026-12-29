@@ -15,7 +15,6 @@ module.exports = class DaikinDevice extends ClimateControlDevice {
             eco: 'eco',
             streamer: 'streamer',
             preset: 'preset',
-            tinp: 'tinp',
         };
 
         this.brand = "daikin"
@@ -40,7 +39,6 @@ module.exports = class DaikinDevice extends ClimateControlDevice {
         this.registerApiCapabilityListener(`${this.brand}_eco`, 'setEco', 'eco');
         this.registerApiCapabilityListener(`${this.brand}_streamer`, 'setStreamer', 'streamer');
         this.registerApiCapabilityListener(`${this.brand}_preset`, 'setPreset', 'preset');
-        this.registerApiCapabilityListener(`${this.brand}_tinp`, 'setTinp', 'temperature input');
 
         await this.startPolling(this.getSetting("polling_interval") || 1 as number)
 

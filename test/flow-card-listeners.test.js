@@ -126,14 +126,18 @@ test('Daikin flow cards pair with listeners and declare the approved values', ()
     const expected = [];
     for (const [group, values] of Object.entries(enumGroups)) {
         const capability = `daikin_${group}`;
-        for (const [kind, suffix, getter] of [
+        const cards = group === 'tinp' ? [
+            ['triggers', 'changed', 'Trigger'],
+            ['conditions', 'is', 'Condition'],
+        ] : [
             ['triggers', 'changed', 'Trigger'],
             ['conditions', 'is', 'Condition'],
             ['actions', 'set', 'Action'],
-        ]) {
+        ];
+        for (const [kind, suffix, getter] of cards) {
             const id = `${capability}_${suffix}`;
             expected.push({ id, kind, capability, values });
-            if (baseGroups[group] && !(group === 'tinp' && suffix === 'set')) {
+            if (baseGroups[group]) {
                 const variable = baseGroups[group];
                 const call = `get${getter}CardSafe(\`\${${variable}}_${suffix}\`)`;
                 assert.ok(base.includes(call), `${id} must use the base ${getter} listener`);
@@ -168,6 +172,11 @@ test('Daikin flow cards pair with listeners and declare the approved values', ()
         for (const card of compose[kind] || []) actual.push({ ...card, kind });
     }
     assert.deepStrictEqual(actual.map(card => card.id).sort(), expected.map(card => card.id).sort());
+    const tinpCapability = JSON.parse(read('.homeycompose/capabilities/daikin_tinp.json'));
+    assert.strictEqual(tinpCapability.uiComponent, 'sensor');
+    assert.strictEqual(tinpCapability.setable, false);
+    assert.ok(!actual.some(card => card.id === 'daikin_tinp_set'));
+    assert.ok(!driver.includes("getActionCard('daikin_tinp_set')"));
     for (const wanted of expected) {
         const card = actual.find(candidate => candidate.id === wanted.id);
         assert.ok(card, `missing ${wanted.id}`);

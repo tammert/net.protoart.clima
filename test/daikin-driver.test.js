@@ -164,7 +164,8 @@ test('Daikin start path publishes the complete documented payload and canonical 
     assert.ok(device.listeners.daikin_eco);
     assert.ok(device.listeners.daikin_streamer);
     assert.ok(device.listeners.daikin_preset);
-    assert.ok(device.listeners.daikin_tinp);
+    assert.strictEqual(device.listeners.daikin_tinp, undefined);
+    assert.strictEqual(device.apiEndpoints.tinp, undefined);
     assert.strictEqual(device.available, true);
 });
 

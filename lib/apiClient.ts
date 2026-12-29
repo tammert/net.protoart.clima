@@ -275,7 +275,6 @@ export interface ApiEndpoints {
     econavi?: string;
     streamer?: string;
     preset?: string;
-    tinp?: string;
 }
 
 // a dead module at a stale IP must not hang the poll loop: every request carries a hard AbortSignal.timeout cap
@@ -411,10 +410,6 @@ class ApiClient {
 
     async setPreset(preset: PanasonicPresetEnum | DaikinPresetEnum): Promise<boolean> {
         return this.setHeatpumpParam('preset', preset);
-    }
-
-    async setTinp(tinp: string): Promise<boolean> {
-        return this.setHeatpumpParam('tinp', tinp);
     }
 
     async restart(): Promise<boolean> {

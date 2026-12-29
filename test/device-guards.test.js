@@ -128,10 +128,11 @@ test('Daikin device pins the vendor endpoints, telemetry, and numeric guards', (
         eco: 'eco',
         streamer: 'streamer',
         preset: 'preset',
-        tinp: 'tinp',
     })) {
         assert.match(device, new RegExp(`${key}: '${value}'`), `missing Daikin endpoint ${key}`);
     }
+    assert.doesNotMatch(device, /\btinp:\s*'tinp'/);
+    assert.doesNotMatch(device, /setTinp/);
     for (const pattern of [
         /if \(status\.heatpump\.mode === 'fan_only'\) \{\s*status\.heatpump\.mode = 'fan';/,
         /publishEnum\(`\$\{this\.brand\}_vane_mode`, status\.heatpump\.vane\)/,

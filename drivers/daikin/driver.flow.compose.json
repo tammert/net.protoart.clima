@@ -599,50 +599,6 @@
   ],
   "actions": [
     {
-      "id": "daikin_tinp_set",
-      "title": {
-        "en": "Set temperature input"
-      },
-      "titleFormatted": {
-        "en": "Set temperature input to [[daikin_tinp]]"
-      },
-      "args": [
-        {
-          "name": "daikin_tinp",
-          "title": {
-            "en": "Temperature input"
-          },
-          "type": "dropdown",
-          "values": [
-            {
-              "id": "internal",
-              "title": {
-                "en": "Internal"
-              }
-            },
-            {
-              "id": "wireless",
-              "title": {
-                "en": "Wireless"
-              }
-            },
-            {
-              "id": "external",
-              "title": {
-                "en": "External"
-              }
-            },
-            {
-              "id": "external_api",
-              "title": {
-                "en": "External API"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "daikin_operating_mode_set",
       "title": {
         "en": "Set operating mode"

@@ -40,9 +40,6 @@ module.exports = class DaikinDriver extends ClimateControlDriver {
         this.homey.flow.getActionCard('daikin_preset_set').registerRunListener(async (args, state) => {
             await args.device.triggerCapabilityListener('daikin_preset', args.daikin_preset);
         });
-        this.homey.flow.getActionCard('daikin_tinp_set').registerRunListener(async (args, state) => {
-            await args.device.triggerCapabilityListener('daikin_tinp', args.daikin_tinp);
-        });
 
         this.log('DaikinDriver has been initialized');
     }

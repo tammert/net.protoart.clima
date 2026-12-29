@@ -1,9 +1,9 @@
 {
   "type": "enum",
   "title": {"en": "Temperature input"},
-  "uiComponent": "picker",
+  "uiComponent": "sensor",
   "getable": true,
-  "setable": true,
+  "setable": false,
   "icon": "/assets/tinp.svg",
   "values": [
     {"id": "internal", "title": {"en": "Internal"}},
