@@ -39,7 +39,7 @@ export function basicAuthHeader(password: unknown): string | undefined {
 // values THROWS, and the poll-level catch would mark the whole device unavailable.
 // shortcut: unknown values publish null (card shows unknown, raw value logged), upgrade
 // when the vendor publishes the full value set.
-const TINP_VALUES = ['internal', 'wireless', 'external'] as const;
+const TINP_VALUES = ['internal', 'wireless', 'external', 'external_api'] as const;
 export type TinpValue = typeof TINP_VALUES[number];
 
 export function toTinpEnumValue(tinp: unknown): TinpValue | null {
@@ -54,6 +54,7 @@ const MODEL_CLAIMS: { [brand: string]: { prefix: string; not?: string[] } } = {
     mhi:    { prefix: 'MHI_', not: ['MHI_XY_'] },
     mhi_xy: { prefix: 'MHI_XY_' },
     pana:   { prefix: 'PANA_' },
+    daikin: { prefix: 'DAIKIN_S21_' },
 };
 
 export function modelMatchesBrand(brand: string, model: string): boolean {

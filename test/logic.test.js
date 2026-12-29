@@ -15,7 +15,7 @@ test('toBoolean accepts only the documented truthy values', () => {
 });
 
 test('toTinpEnumValue passes the observed vendor values through unchanged', () => {
-    for (const value of ['internal', 'wireless', 'external']) {
+    for (const value of ['internal', 'wireless', 'external', 'external_api']) {
         assert.strictEqual(toTinpEnumValue(value), value, `${value} should pass through as itself`);
     }
 });
@@ -35,6 +35,7 @@ test('modelMatchesBrand claims its own models and no other brand\'s', () => {
         mhi: ['MHI_CNS_ATA_WIFI', 'MHI_ATA_WIFI'],
         mhi_xy: ['MHI_XY_ATA_WIFI', 'HW_MHI_XY_ATA_WIFI', 'MHI_XY_ATA_WIFI_V1_1'],
         pana: ['PANA_CNCNT_ATA_WIFI'],
+        daikin: ['DAIKIN_S21_ATA_WIFI', 'HW_DAIKIN_S21_ATA_WIFI', 'DAIKIN_S21_ATA_WIFI_V1_1'],
     };
     for (const [brand, own] of Object.entries(models)) {
         for (const model of own) {
@@ -48,6 +49,15 @@ test('modelMatchesBrand claims its own models and no other brand\'s', () => {
         }
     }
     assert.strictEqual(modelMatchesBrand('lg', ''), false);
+});
+
+test('Daikin model claim is limited to the documented S21 air-to-air family', () => {
+    for (const model of ['DAIKIN_S21_ATA_WIFI', 'HW_DAIKIN_S21_ATA_WIFI', 'DAIKIN_S21_ATA_WIFI_V1_1']) {
+        assert.strictEqual(modelMatchesBrand('daikin', model), true, `daikin should claim ${model}`);
+    }
+    for (const model of ['DAIKIN_S22_ATA_WIFI', 'DAIKIN_ATA_WIFI', 'DAIKIN_S21_ATW_WIFI', 'LG_CNREMO_ATA_WIFI']) {
+        assert.strictEqual(modelMatchesBrand('daikin', model), false, `daikin must not claim ${model}`);
+    }
 });
 
 test('modelMatchesBrand only claims air-to-air (ATA) boards', () => {

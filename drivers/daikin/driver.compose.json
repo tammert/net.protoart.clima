@@ -1,0 +1,81 @@
+{
+  "name": {
+    "en": "Daikin air-to-air module"
+  },
+  "discovery": "climatecontrol",
+  "class": "airconditioning",
+  "capabilities": [
+    "onoff",
+    "daikin_operating_mode",
+    "daikin_fan_speed",
+    "daikin_vane_mode",
+    "daikin_wide_vane_mode",
+    "daikin_eco",
+    "daikin_streamer",
+    "daikin_preset",
+    "daikin_tinp",
+    "daikin_compressor_frequency",
+    "target_temperature",
+    "measure_power",
+    "measure_temperature",
+    "measure_temperature.outside",
+    "measure_temperature.return_air",
+    "measure_temperature.pipe_mid",
+    "measure_temperature.control",
+    "measure_battery",
+    "measure_humidity"
+  ],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "/assets/images/drivers/small.png",
+    "large": "/assets/images/drivers/large.png",
+    "xlarge": "/assets/images/drivers/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "capabilitiesOptions": {
+    "target_temperature": {
+      "min": 10,
+      "max": 32,
+      "step": 0.5
+    },
+    "measure_temperature": {
+      "title": {"en": "Temperature inside"}
+    },
+    "measure_temperature.outside": {
+      "title": {"en": "Temperature outside"},
+      "step": 0.1
+    },
+    "measure_temperature.return_air": {
+      "title": {"en": "Return air temperature"},
+      "step": 0.1
+    },
+    "measure_temperature.pipe_mid": {
+      "title": {"en": "Pipe temperature"},
+      "step": 0.1
+    },
+    "measure_temperature.control": {
+      "title": {"en": "Control temperature"},
+      "step": 0.1
+    }
+  },
+  "energy": {
+    "batteries": ["CR2032"]
+  }
+}

@@ -56,6 +56,45 @@ test('Panasonic preset cards have listeners with the declared dropdown arg', () 
     assert.strictEqual(presetCards, 3, 'expected exactly 3 pana_preset cards in compose');
 });
 
+test('all temperature-input definitions expose external_api', () => {
+    const drivers = {
+        lg: 'lg',
+        me: 'mitsubishi_electric',
+        mhi: 'mitsubishi_heavy_industries',
+        mhi_xy: 'mitsubishi_heavy_industries_xy',
+        pana: 'panasonic',
+    };
+    const expectedInventory = Object.entries(drivers).flatMap(([brand, driver]) => [
+        { driver, card: `${brand}_tinp_changed`, arg: `${brand}_tinp`, type: 'dropdown', externalApi: true },
+        { driver, card: `${brand}_tinp_is`, arg: `${brand}_tinp`, type: 'dropdown', externalApi: true },
+    ]);
+    for (const brand of Object.keys(drivers)) {
+        const capability = JSON.parse(read(`.homeycompose/capabilities/${brand}_tinp.json`));
+        assert.ok(capability.values.some(value => value.id === 'external_api'),
+            `${brand}_tinp capability must declare external_api`);
+    }
+
+    const actualInventory = [];
+    for (const driver of Object.values(drivers)) {
+        const compose = JSON.parse(read(`drivers/${driver}/driver.flow.compose.json`));
+        for (const kind of ['triggers', 'conditions', 'actions']) {
+            for (const card of compose[kind] || []) {
+                for (const arg of card.args || []) {
+                    if (!arg.name || !arg.name.endsWith('_tinp')) continue;
+                    actualInventory.push({
+                        driver,
+                        card: card.id,
+                        arg: arg.name,
+                        type: arg.type,
+                        externalApi: (arg.values || []).some(value => value.id === 'external_api'),
+                    });
+                }
+            }
+        }
+    }
+    assert.deepStrictEqual(actualInventory, expectedInventory);
+});
+
 test('battery/humidity lifecycle gate excludes the "-" sentinel like the write gate', () => {
     const src = read('lib/baseDevice.ts');
     // Pin the exact gate that guards the addCapability block: the pre-fix gate was
@@ -63,4 +102,98 @@ test('battery/humidity lifecycle gate excludes the "-" sentinel like the write g
     // battery/humidity for a '-' sentinel thermometer and never fills them.
     assert.match(src, /if \(status\.sensor && status\.sensor\.thermometer && status\.sensor\.thermometer\.name != '-'\) \{\s*\n\s*if \(!capabilities\.includes\('measure_battery'\)\)/,
         'lifecycle gate must exclude the ESP32 "-" sentinel, matching the value-write gate below it');
+});
+
+test('Daikin flow cards pair with listeners and declare the approved values', () => {
+    const compose = JSON.parse(read('drivers/daikin/driver.flow.compose.json'));
+    const driver = read('drivers/daikin/driver.ts');
+    const base = read('lib/baseDriver.ts');
+    const enumGroups = {
+        tinp: ['internal', 'wireless', 'external', 'external_api'],
+        operating_mode: ['auto', 'cool', 'fan', 'dry', 'heat', 'off'],
+        fan_speed: ['auto', 'silent', 'slow', 'low', 'med', 'high', 'superhigh'],
+        vane_mode: ['off', 'swing'],
+        wide_vane_mode: ['off', 'swing'],
+        preset: ['normal', 'powerful', 'quiet', 'comfort'],
+    };
+    const baseGroups = {
+        tinp: 'tinpCapabilityName',
+        operating_mode: 'operatingModeCapabilityName',
+        fan_speed: 'fanSpeedCapabilityName',
+        vane_mode: 'vaneModeCapabilityName',
+        wide_vane_mode: 'wideVaneModeCapabilityName',
+    };
+    const expected = [];
+    for (const [group, values] of Object.entries(enumGroups)) {
+        const capability = `daikin_${group}`;
+        const cards = group === 'tinp' ? [
+            ['triggers', 'changed', 'Trigger'],
+            ['conditions', 'is', 'Condition'],
+        ] : [
+            ['triggers', 'changed', 'Trigger'],
+            ['conditions', 'is', 'Condition'],
+            ['actions', 'set', 'Action'],
+        ];
+        for (const [kind, suffix, getter] of cards) {
+            const id = `${capability}_${suffix}`;
+            expected.push({ id, kind, capability, values });
+            if (baseGroups[group]) {
+                const variable = baseGroups[group];
+                const call = `get${getter}CardSafe(\`\${${variable}}_${suffix}\`)`;
+                assert.ok(base.includes(call), `${id} must use the base ${getter} listener`);
+            } else {
+                assert.ok(driver.includes(`get${getter}Card('${id}').registerRunListener`),
+                    `${id} must have its own ${getter} listener`);
+            }
+        }
+    }
+    for (const capability of ['daikin_eco', 'daikin_streamer']) {
+        for (const [kind, suffix, getter] of [
+            ['triggers', 'true', 'Trigger'],
+            ['triggers', 'false', 'Trigger'],
+            ['conditions', 'is', 'Condition'],
+            ['actions', 'set', 'Action'],
+        ]) {
+            const id = `${capability}_${suffix}`;
+            expected.push({ id, kind, capability, boolean: true });
+            assert.ok(driver.includes(`get${getter}Card('${id}').registerRunListener`),
+                `${id} must have its own ${getter} listener`);
+        }
+    }
+    expected.push(
+        { id: 'daikin_remote_temperature_set', kind: 'actions' },
+        { id: 'daikin_restart', kind: 'actions' },
+    );
+    assert.ok(base.includes('getActionCardSafe(`${this.brand}_remote_temperature_set`)'));
+    assert.ok(base.includes('getActionCardSafe(`${this.brand}_restart`)'));
+
+    const actual = [];
+    for (const kind of ['triggers', 'conditions', 'actions']) {
+        for (const card of compose[kind] || []) actual.push({ ...card, kind });
+    }
+    assert.deepStrictEqual(actual.map(card => card.id).sort(), expected.map(card => card.id).sort());
+    const tinpCapability = JSON.parse(read('.homeycompose/capabilities/daikin_tinp.json'));
+    assert.deepStrictEqual(tinpCapability.values.map(value => value.id), enumGroups.tinp);
+    assert.strictEqual(tinpCapability.uiComponent, 'sensor');
+    assert.strictEqual(tinpCapability.setable, false);
+    assert.ok(!actual.some(card => card.id === 'daikin_tinp_set'));
+    assert.ok(!driver.includes("getActionCard('daikin_tinp_set')"));
+    for (const wanted of expected) {
+        const card = actual.find(candidate => candidate.id === wanted.id);
+        assert.ok(card, `missing ${wanted.id}`);
+        assert.strictEqual(card.kind, wanted.kind, `${wanted.id} must be a ${wanted.kind} card`);
+        if (wanted.values) {
+            const arg = (card.args || []).find(arg => arg.name === wanted.capability);
+            assert.ok(arg, `${wanted.id} must declare ${wanted.capability}`);
+            assert.strictEqual(arg.type, 'dropdown');
+            assert.deepStrictEqual(arg.values.map(value => value.id), wanted.values);
+        }
+        if (wanted.boolean && wanted.id.endsWith('_set')) {
+            assert.ok((card.args || []).some(arg => arg.name === 'boolean' && arg.type === 'checkbox'));
+        }
+    }
+    const directListenerIds = [...driver.matchAll(/get(?:Trigger|Condition|Action)Card\('(daikin_[^']+)'/g)].map(match => match[1]);
+    for (const id of directListenerIds) {
+        assert.ok(expected.some(card => card.id === id), `listener ${id} has no compose card`);
+    }
 });

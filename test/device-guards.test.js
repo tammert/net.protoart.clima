@@ -86,7 +86,7 @@ test('module password reaches every request path and survives settings changes',
     assert.match(base, /throw new Error\(`failed to connect with that password: /);
     assert.match(base, /String\(oldSettings\["password"\] \?\? ''\)\);/);
     // every driver exposes the optional password field (spec C1)
-    for (const brand of ['lg', 'mitsubishi_electric', 'mitsubishi_heavy_industries', 'mitsubishi_heavy_industries_xy', 'panasonic']) {
+    for (const brand of ['lg', 'mitsubishi_electric', 'mitsubishi_heavy_industries', 'mitsubishi_heavy_industries_xy', 'panasonic', 'daikin']) {
         const settings = JSON.parse(src(`drivers/${brand}/driver.settings.compose.json`));
         const pw = settings.find((s) => s.id === 'password');
         assert.ok(pw && pw.type === 'password', `${brand} must expose a password setting`);
@@ -108,10 +108,45 @@ test('a single poll timeout cannot mark the device unavailable (3-strike gate)',
     assert.match(base, /this\.pollFailures = 0;\s*\n\s*await this\.setAvailable\(\);/);
     // no poll-path catch marks unavailable directly anymore; all delegate to the base gate
     assert.doesNotMatch(base, /this\.error\('failed to update status:', error\);/);
-    for (const brand of ['lg', 'mitsubishi_electric', 'mitsubishi_heavy_industries', 'mitsubishi_heavy_industries_xy', 'panasonic']) {
+    for (const brand of ['lg', 'mitsubishi_electric', 'mitsubishi_heavy_industries', 'mitsubishi_heavy_industries_xy', 'panasonic', 'daikin']) {
         const s = src(`drivers/${brand}/device.ts`);
         assert.match(s, /await this\.reportPollFailure\(error\);/, `${brand} poll catch must delegate to reportPollFailure`);
         assert.doesNotMatch(s, /setUnavailable/, `${brand} must not call setUnavailable directly`);
+    }
+});
+
+test('Daikin device pins the vendor endpoints, telemetry, and numeric guards', () => {
+    const device = src('drivers/daikin/device.ts');
+    for (const [key, value] of Object.entries({
+        power: 'power',
+        set_temperature: 'set_temperature',
+        operating_mode: 'mode',
+        fan_speed: 'fan',
+        vane_mode: 'vane',
+        wide_vane_mode: 'widevane',
+        remote_temperature: 'remote_temperature',
+        eco: 'eco',
+        streamer: 'streamer',
+        preset: 'preset',
+    })) {
+        assert.match(device, new RegExp(`${key}: '${value}'`), `missing Daikin endpoint ${key}`);
+    }
+    assert.doesNotMatch(device, /\btinp:\s*'tinp'/);
+    assert.doesNotMatch(device, /setTinp/);
+    for (const pattern of [
+        /if \(status\.heatpump\.mode === 'fan_only'\) \{\s*status\.heatpump\.mode = 'fan';/,
+        /publishEnum\(`\$\{this\.brand\}_vane_mode`, status\.heatpump\.vane\)/,
+        /publishEnum\(`\$\{this\.brand\}_wide_vane_mode`, status\.heatpump\.widevane\)/,
+        /publishEnum\(`\$\{this\.brand\}_preset`, status\.heatpump\.preset\)/,
+        /setCapabilityValue\(`\$\{this\.brand\}_eco`, toBoolean\(status\.heatpump\.eco\)\)/,
+        /setCapabilityValue\(`\$\{this\.brand\}_streamer`, toBoolean\(status\.heatpump\.streamer\)\)/,
+        /setCapabilityValue\('measure_temperature\.return_air', typeof status\.heatpump\.op\.return_air === 'number' \? status\.heatpump\.op\.return_air : null\)/,
+        /setCapabilityValue\('measure_temperature\.outside', typeof status\.heatpump\.op\.tout === 'number' \? status\.heatpump\.op\.tout : null\)/,
+        /setCapabilityValue\('measure_temperature\.pipe_mid', typeof status\.heatpump\.op\.tpipe === 'number' \? status\.heatpump\.op\.tpipe : null\)/,
+        /setCapabilityValue\(`\$\{this\.brand\}_compressor_frequency`, typeof status\.heatpump\.op\.compr_freq === 'number' \? status\.heatpump\.op\.compr_freq : null\)/,
+        /setCapabilityValue\('measure_power', typeof status\.heatpump\.op\.pinp === 'number' \? status\.heatpump\.op\.pinp : null\)/,
+    ]) {
+        assert.match(device, pattern, `missing Daikin publication guard ${pattern}`);
     }
 });
 

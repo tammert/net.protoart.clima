@@ -221,6 +221,39 @@ export interface PanasonicStatus {
     sensor?: Sensor;
 }
 
+// Daikin
+export type DaikinOperatingModeEnum = 'auto' | 'cool' | 'fan' | 'fan_only' | 'dry' | 'heat' | 'off'
+export type DaikinFanSpeedEnum = 'auto' | 'silent' | 'slow' | 'low' | 'med' | 'high' | 'superhigh'
+export type DaikinVaneModeEnum = 'off' | 'swing'
+export type DaikinWideVaneModeEnum = 'off' | 'swing'
+export type DaikinPresetEnum = 'normal' | 'powerful' | 'quiet' | 'comfort'
+
+export interface DaikinHeatPump {
+    power: boolean;
+    mode: DaikinOperatingModeEnum;
+    set_temperature: number;
+    tinp: string;
+    fan: DaikinFanSpeedEnum;
+    vane: DaikinVaneModeEnum;
+    widevane: DaikinWideVaneModeEnum;
+    eco: boolean;
+    streamer: boolean;
+    preset: DaikinPresetEnum;
+    op: {
+        return_air: number;
+        tout: number;
+        tpipe: number;
+        compr_freq: number;
+        pinp: number;
+    };
+    actual_temperature: number;
+}
+
+export interface DaikinStatus {
+    heatpump: DaikinHeatPump;
+    sensor?: Sensor;
+}
+
 export interface ApiEndpoints {
     power: string;
     fan_speed?: string;
@@ -240,6 +273,7 @@ export interface ApiEndpoints {
     nanoex?: string;
     eco?: string;
     econavi?: string;
+    streamer?: string;
     preset?: string;
 }
 
@@ -370,7 +404,11 @@ class ApiClient {
         return this.setHeatpumpParam('econavi', enabled);
     }
 
-    async setPreset(preset: PanasonicPresetEnum): Promise<boolean> {
+    async setStreamer(enabled: boolean): Promise<boolean> {
+        return this.setHeatpumpParam('streamer', enabled);
+    }
+
+    async setPreset(preset: PanasonicPresetEnum | DaikinPresetEnum): Promise<boolean> {
         return this.setHeatpumpParam('preset', preset);
     }
 
