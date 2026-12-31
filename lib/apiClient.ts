@@ -248,7 +248,7 @@ export interface ApiEndpoints {
 // (observed 3.2 s success next to a >5 s timeout in diagnostics report bfbf88de, Dec 2026)
 const REQUEST_TIMEOUT_MS = 15000;
 
-// Homey temperature capabilities are Celsius; ProtoART follows the module's sys.scale.
+// Convert the module's Fahrenheit readings to the Celsius values Homey expects.
 const TEMPERATURE_PATHS = [
     ['heatpump', 'set_temperature'],
     ['heatpump', 'actual_temperature'],
@@ -263,7 +263,7 @@ const TEMPERATURE_PATHS = [
 class ApiClient {
     private readonly apiUrl: string;
     private readonly apiEndpoints: ApiEndpoints;
-    private temperatureScale: 'C' | 'F' = 'C';
+    private moduleTemperatureScale: 'C' | 'F' = 'C';
     // set only when a module password is configured; passed to every request below
     private readonly authHeaders?: Record<string, string>
 
@@ -283,8 +283,8 @@ class ApiClient {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
             const status = await response.json() as T;
-            this.temperatureScale = (status as any)?.sys?.scale === 'F' ? 'F' : 'C';
-            if (this.temperatureScale === 'F') {
+            this.moduleTemperatureScale = (status as any)?.sys?.scale === 'F' ? 'F' : 'C';
+            if (this.moduleTemperatureScale === 'F') {
                 for (const path of TEMPERATURE_PATHS) {
                     let parent: any = status;
                     for (const key of path.slice(0, -1)) {
@@ -334,7 +334,7 @@ class ApiClient {
     }
 
     async setTemperature(temperature: number): Promise<boolean> {
-        const value = this.temperatureScale === 'F' ? temperature * 9 / 5 + 32 : temperature;
+        const value = this.moduleTemperatureScale === 'F' ? temperature * 9 / 5 + 32 : temperature;
         return this.setHeatpumpParam('set_temperature', value);
     }
 
@@ -351,7 +351,7 @@ class ApiClient {
     }
 
     async setRemoteTemperature(temperature: number): Promise<boolean> {
-        // The flow card uses the module's selected scale, so this value needs no Celsius conversion.
+        // This flow card already uses the module's scale.
         return this.setHeatpumpParam('remote_temperature', temperature);
     }
 
@@ -419,7 +419,7 @@ class ApiClient {
     }
 
     toCelsius(temperature: number): number {
-        return this.temperatureScale === 'F' ? (temperature - 32) * 5 / 9 : temperature;
+        return this.moduleTemperatureScale === 'F' ? (temperature - 32) * 5 / 9 : temperature;
     }
 
     getTemperatureFromStatus(status: any): number {
