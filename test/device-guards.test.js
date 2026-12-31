@@ -47,7 +47,7 @@ test('outside-temperature guards match each brand capture behaviour', () => {
     // real value while off (json/pana.json) and publishes unconditionally by design.
     // Fahrenheit normalization must not turn a missing outside reading into a publishable non-zero value.
     assert.match(src('drivers/mitsubishi_electric/device.ts'), /status\.heatpump\.oper \|\| status\.heatpump\.tout != this\.apiClient\.toCelsius\(0\)/);
-    assert.match(src('drivers/mitsubishi_heavy_industries/device.ts'), /status\.heatpump\.oper \|\| status\.heatpump\.op\.outdoor != this\.apiClient\.toCelsius\(0\)/);
+    assert.match(src('drivers/mitsubishi_heavy_industries/device.ts'), /status\.heatpump\.oper \|\| status\.heatpump\.op\.outdoor != 0/);
     assert.doesNotMatch(src('drivers/panasonic/device.ts'), /status\.heatpump\.oper \|\|/);
 });
 

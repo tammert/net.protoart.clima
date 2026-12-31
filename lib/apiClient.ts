@@ -254,8 +254,6 @@ const TEMPERATURE_PATHS = [
     ['heatpump', 'actual_temperature'],
     ['heatpump', 'tout'],
     ['heatpump', 'op', 'tout'],
-    ['heatpump', 'op', 'outdoor'],
-    ['heatpump', 'op', 'tpipemid'],
     ['sensor', 'thermometer', 'tact'],
     ['sensor', 'external', 'temperature'],
 ];

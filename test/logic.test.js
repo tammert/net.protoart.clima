@@ -192,7 +192,7 @@ const fahrenheitStatus = () => ({
     },
 });
 
-test('getStatus converts published Fahrenheit temperatures to Celsius', async () => {
+test('getStatus converts only scale-dependent Fahrenheit temperatures to Celsius', async () => {
     await withMockFetch(async () => ({
         ok: true,
         json: async () => fahrenheitStatus(),
@@ -217,8 +217,8 @@ test('getStatus converts published Fahrenheit temperatures to Celsius', async ()
             actual: 21,
             outside: 0,
             panaOutside: 5,
-            mhiOutside: 10,
-            lgPipe: 15,
+            mhiOutside: 50,
+            lgPipe: 59,
             sensor: 21,
             external: 20,
             power: 123,
