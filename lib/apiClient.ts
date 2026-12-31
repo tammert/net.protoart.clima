@@ -429,6 +429,7 @@ class ApiClient {
         if (fromScale === toScale) {
             return temperature;
         }
+        // Unsupported runtime targets fall through the switch and return undefined.
         switch (toScale) {
             case 'C':
                 return (temperature - 32) * 5 / 9;
