@@ -248,15 +248,6 @@ export interface ApiEndpoints {
 // (observed 3.2 s success next to a >5 s timeout in diagnostics report bfbf88de, Dec 2026)
 const REQUEST_TIMEOUT_MS = 15000;
 
-// Convert the module's Fahrenheit readings to the Celsius values Homey expects.
-const TEMPERATURE_PATHS = [
-    ['heatpump', 'set_temperature'],
-    ['heatpump', 'actual_temperature'],
-    ['heatpump', 'tout'],
-    ['heatpump', 'op', 'tout'],
-    ['sensor', 'thermometer', 'tact'],
-    ['sensor', 'external', 'temperature'],
-];
 
 class ApiClient {
     private readonly apiUrl: string;
@@ -287,17 +278,28 @@ class ApiClient {
             } else {
                 this.moduleTemperatureScale = 'C';
             }
-            if (this.moduleTemperatureScale === 'F') {
-                for (const path of TEMPERATURE_PATHS) {
-                    let parent: any = status;
-                    for (const key of path.slice(0, -1)) {
-                        parent = parent?.[key];
-                    }
-                    const key = path[path.length - 1];
-                    if (typeof parent?.[key] === 'number') {
-                        parent[key] = this.toCelsius(parent[key]);
-                    }
-                }
+            if (this.moduleTemperatureScale !== 'F') {
+                return status;
+            }
+            const heatpump = (status as any)?.heatpump;
+            const sensor = (status as any)?.sensor;
+            if (typeof heatpump?.set_temperature === 'number') {
+                heatpump.set_temperature = this.toCelsius(heatpump.set_temperature);
+            }
+            if (typeof heatpump?.actual_temperature === 'number') {
+                heatpump.actual_temperature = this.toCelsius(heatpump.actual_temperature);
+            }
+            if (typeof heatpump?.tout === 'number') {
+                heatpump.tout = this.toCelsius(heatpump.tout);
+            }
+            if (typeof heatpump?.op?.tout === 'number') {
+                heatpump.op.tout = this.toCelsius(heatpump.op.tout);
+            }
+            if (typeof sensor?.thermometer?.tact === 'number') {
+                sensor.thermometer.tact = this.toCelsius(sensor.thermometer.tact);
+            }
+            if (typeof sensor?.external?.temperature === 'number') {
+                sensor.external.temperature = this.toCelsius(sensor.external.temperature);
             }
             return status;
         } catch (error) {
