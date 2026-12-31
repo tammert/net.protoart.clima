@@ -276,7 +276,7 @@ class ApiClient {
             switch (scale) {
                 case 'C':
                     this.moduleTemperatureScale = 'C';
-                    return status;
+                    break;
                 case 'F': {
                     this.moduleTemperatureScale = 'F';
                     const heatpump = (status as any)?.heatpump;
