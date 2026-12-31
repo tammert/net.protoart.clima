@@ -426,12 +426,21 @@ class ApiClient {
     }
 
     convertTemperature(temperature: number, fromScale: 'C' | 'F', toScale: 'C' | 'F'): number {
-        switch (toScale) {
-            case fromScale:
+        switch (`${fromScale}-${toScale}`) {
+            case 'C-C':
+            case 'F-F':
                 return temperature;
-            case 'F':
+            case 'C-F':
                 return temperature * 9 / 5 + 32;
+            case 'F-C':
+                return (temperature - 32) * 5 / 9;
             default:
+                if (fromScale === toScale) {
+                    return temperature;
+                }
+                if (toScale === 'F') {
+                    return temperature * 9 / 5 + 32;
+                }
                 return (temperature - 32) * 5 / 9;
         }
     }
