@@ -252,7 +252,7 @@ const REQUEST_TIMEOUT_MS = 15000;
 class ApiClient {
     private readonly apiUrl: string;
     private readonly apiEndpoints: ApiEndpoints;
-    private moduleTemperatureScale: 'C' | 'F' = 'C';
+    moduleTemperatureScale: 'C' | 'F' = 'C';
     // set only when a module password is configured; passed to every request below
     private readonly authHeaders?: Record<string, string>
 
@@ -282,22 +282,22 @@ class ApiClient {
                     const heatpump = (status as any)?.heatpump;
                     const sensor = (status as any)?.sensor;
                     if (typeof heatpump?.set_temperature === 'number') {
-                        heatpump.set_temperature = this.toCelsius(heatpump.set_temperature);
+                        heatpump.set_temperature = this.convertTemperature(heatpump.set_temperature, this.moduleTemperatureScale, 'C');
                     }
                     if (typeof heatpump?.actual_temperature === 'number') {
-                        heatpump.actual_temperature = this.toCelsius(heatpump.actual_temperature);
+                        heatpump.actual_temperature = this.convertTemperature(heatpump.actual_temperature, this.moduleTemperatureScale, 'C');
                     }
                     if (typeof heatpump?.tout === 'number') {
-                        heatpump.tout = this.toCelsius(heatpump.tout);
+                        heatpump.tout = this.convertTemperature(heatpump.tout, this.moduleTemperatureScale, 'C');
                     }
                     if (typeof heatpump?.op?.tout === 'number') {
-                        heatpump.op.tout = this.toCelsius(heatpump.op.tout);
+                        heatpump.op.tout = this.convertTemperature(heatpump.op.tout, this.moduleTemperatureScale, 'C');
                     }
                     if (typeof sensor?.thermometer?.tact === 'number') {
-                        sensor.thermometer.tact = this.toCelsius(sensor.thermometer.tact);
+                        sensor.thermometer.tact = this.convertTemperature(sensor.thermometer.tact, this.moduleTemperatureScale, 'C');
                     }
                     if (typeof sensor?.external?.temperature === 'number') {
-                        sensor.external.temperature = this.toCelsius(sensor.external.temperature);
+                        sensor.external.temperature = this.convertTemperature(sensor.external.temperature, this.moduleTemperatureScale, 'C');
                     }
                     break;
                 }
@@ -342,7 +342,7 @@ class ApiClient {
     }
 
     async setTemperature(temperature: number): Promise<boolean> {
-        return this.setHeatpumpParam('set_temperature', this.toFahrenheit(temperature));
+        return this.setHeatpumpParam('set_temperature', this.convertTemperature(temperature, 'C', this.moduleTemperatureScale));
     }
 
     async setFanSpeed(fan_speed: any): Promise<boolean> {
@@ -425,12 +425,14 @@ class ApiClient {
         }
     }
 
-    toFahrenheit(temperature: number): number {
-        return this.moduleTemperatureScale === 'F' ? temperature * 9 / 5 + 32 : temperature;
-    }
-
-    toCelsius(temperature: number): number {
-        return this.moduleTemperatureScale === 'F' ? (temperature - 32) * 5 / 9 : temperature;
+    convertTemperature(temperature: number, fromScale: 'C' | 'F', toScale: 'C' | 'F'): number {
+        if (fromScale === toScale) {
+            return temperature;
+        }
+        if (toScale === 'F') {
+            return temperature * 9 / 5 + 32;
+        }
+        return (temperature - 32) * 5 / 9;
     }
 
     getTemperatureFromStatus(status: any): number {
