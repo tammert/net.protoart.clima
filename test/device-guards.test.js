@@ -46,7 +46,7 @@ test('outside-temperature guards match each brand capture behaviour', () => {
     // is only published when the unit is on or the value is non-zero; Panasonic reports a
     // real value while off (json/pana.json) and publishes unconditionally by design.
     // Fahrenheit normalization must not turn a missing outside reading into a publishable non-zero value.
-    assert.match(src('drivers/mitsubishi_electric/device.ts'), /status\.heatpump\.oper \|\| status\.heatpump\.tout != this\.apiClient\.toCelsius\(0\)/);
+    assert.match(src('drivers/mitsubishi_electric/device.ts'), /status\.heatpump\.oper \|\| status\.heatpump\.tout != this\.apiClient\.convertTemperature\(0, this\.apiClient\.moduleTemperatureScale, 'C'\)/);
     assert.match(src('drivers/mitsubishi_heavy_industries/device.ts'), /status\.heatpump\.oper \|\| status\.heatpump\.op\.outdoor != 0/);
     assert.doesNotMatch(src('drivers/panasonic/device.ts'), /status\.heatpump\.oper \|\|/);
 });
