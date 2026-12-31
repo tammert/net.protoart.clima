@@ -116,6 +116,58 @@ test('a single poll timeout cannot mark the device unavailable (3-strike gate)',
     }
 });
 
+test('MHI outside-temperature guard suppresses zero and publishes nonzero while off', async () => {
+    // The driver classes extend Homey.Device, which is unavailable outside the Homey runtime.
+    const Module = require('node:module');
+    const originalLoad = Module._load;
+    const realFetch = globalThis.fetch;
+    Module._load = function (request, parent, isMain) {
+        if (request === 'homey') return { Device: class {}, env: { NODE_ENV: 'test' } };
+        return originalLoad.call(this, request, parent, isMain);
+    };
+    const ApiClient = require('../.homeybuild/lib/apiClient.js').default;
+    const Device = require('../.homeybuild/drivers/mitsubishi_heavy_industries/device.js');
+
+    const probe = async (scale, outdoor) => {
+        const payload = {
+            sys: { scale },
+            heatpump: {
+                oper: false,
+                vane: 'auto',
+                vanelr: 'swing',
+                silent_mode: false,
+                auto3d: false,
+                op: { outdoor, defrost: false, consumption: 0, current: 0, compr_freq: 0, ou_fan: 0 },
+            },
+        };
+        globalThis.fetch = async () => ({ ok: true, json: async () => payload });
+        const device = Object.create(Device.prototype);
+        device.brand = 'mhi';
+        device.apiClient = new ApiClient('127.0.0.1', 80, '/control', {});
+        device.updateStatusBase = async () => {};
+        device.publishEnum = async () => {};
+        device.reportPollFailure = async (error) => { throw error; };
+        const published = [];
+        device.setCapabilityValue = async (id, value) => {
+            if (id === 'measure_temperature.outside') published.push(value);
+        };
+        await device.updateStatus();
+        return published;
+    };
+
+    try {
+        const results = [];
+        for (const scale of ['F', 'C']) {
+            results.push(await probe(scale, 0));
+            results.push(await probe(scale, 50));
+        }
+        assert.deepStrictEqual(results, [[], [50], [], [50]]);
+    } finally {
+        globalThis.fetch = realFetch;
+        Module._load = originalLoad;
+    }
+});
+
 test('a pipe temperature the unit does not report cannot break the LG poll', () => {
     // '-' is the unit's own fill for a pipe-middle temp it has no reading for; publishing it
     // raw threw every poll and killed every publish that follows it, so only a real number
