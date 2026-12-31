@@ -281,7 +281,12 @@ class ApiClient {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
             const status = await response.json() as T;
-            this.moduleTemperatureScale = (status as any)?.sys?.scale === 'F' ? 'F' : 'C';
+            const scale = (status as any)?.sys?.scale;
+            if (scale === 'F') {
+                this.moduleTemperatureScale = 'F';
+            } else {
+                this.moduleTemperatureScale = 'C';
+            }
             if (this.moduleTemperatureScale === 'F') {
                 for (const path of TEMPERATURE_PATHS) {
                     let parent: any = status;
