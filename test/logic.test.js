@@ -166,3 +166,122 @@ test('ApiClient attaches the Basic header to all three request paths only when a
         assert.strictEqual(call.headers.Authorization, undefined, `unprotected module must not send a header: ${call.url}`);
     }
 });
+
+const withMockFetch = async (implementation, run) => {
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = implementation;
+    try {
+        await run();
+    } finally {
+        globalThis.fetch = realFetch;
+    }
+};
+
+const fahrenheitStatus = () => ({
+    sys: { scale: 'F' },
+    heatpump: {
+        set_temperature: 68,
+        actual_temperature: 69.8,
+        tout: 32,
+        op: { tout: 41, outdoor: 50, tpipemid: 59 },
+        pinp: 123,
+    },
+    sensor: {
+        thermometer: { name: 'sensor', tact: 69.8, hact: 50, batt: 90 },
+        external: { temperature: 68, humidity: 40 },
+    },
+});
+
+test('getStatus converts published Fahrenheit temperatures to Celsius', async () => {
+    await withMockFetch(async () => ({
+        ok: true,
+        json: async () => fahrenheitStatus(),
+    }), async () => {
+        const client = new ApiClient('127.0.0.1', 80, '/control', {});
+        const status = await client.getStatus();
+        assert.deepStrictEqual({
+            set: status.heatpump.set_temperature,
+            actual: status.heatpump.actual_temperature,
+            outside: status.heatpump.tout,
+            panaOutside: status.heatpump.op.tout,
+            mhiOutside: status.heatpump.op.outdoor,
+            lgPipe: status.heatpump.op.tpipemid,
+            sensor: status.sensor.thermometer.tact,
+            external: status.sensor.external.temperature,
+            power: status.heatpump.pinp,
+            humidity: status.sensor.thermometer.hact,
+            battery: status.sensor.thermometer.batt,
+            scale: status.sys.scale,
+        }, {
+            set: 20,
+            actual: 21,
+            outside: 0,
+            panaOutside: 5,
+            mhiOutside: 10,
+            lgPipe: 15,
+            sensor: 21,
+            external: 20,
+            power: 123,
+            humidity: 50,
+            battery: 90,
+            scale: 'F',
+        });
+    });
+});
+
+test('getStatus leaves Celsius temperatures unchanged', async () => {
+    await withMockFetch(async () => ({
+        ok: true,
+        json: async () => ({
+            sys: { scale: 'C' },
+            heatpump: { set_temperature: 20, actual_temperature: 21 },
+            sensor: { thermometer: { name: 'sensor', tact: 22 } },
+        }),
+    }), async () => {
+        const client = new ApiClient('127.0.0.1', 80, '/control', {});
+        const status = await client.getStatus();
+        assert.deepStrictEqual({
+            set: status.heatpump.set_temperature,
+            actual: status.heatpump.actual_temperature,
+            sensor: status.sensor.thermometer.tact,
+        }, { set: 20, actual: 21, sensor: 22 });
+    });
+});
+
+test('setTemperature uses the latest module scale', async () => {
+    const calls = [];
+    const statuses = [{ sys: { scale: 'F' } }, { sys: { scale: 'C' } }];
+    await withMockFetch(async (url) => {
+        calls.push(String(url));
+        if (String(url).includes('cmd=heatpump')) return { ok: true };
+        return { ok: true, json: async () => statuses.shift() };
+    }, async () => {
+        const client = new ApiClient('127.0.0.1', 80, '/control', { set_temperature: 'set_temperature' });
+        await client.getStatus();
+        await client.setTemperature(20);
+        await client.getStatus();
+        await client.setTemperature(20);
+        assert.deepStrictEqual(
+            calls.filter((url) => url.includes('cmd=heatpump')).map((url) => new URL(url).searchParams.get('set_temperature')),
+            ['68', '20']
+        );
+    });
+});
+
+test('remote temperature writes use the module scale without conversion', async () => {
+    const calls = [];
+    await withMockFetch(async (url) => {
+        calls.push(String(url));
+        if (String(url).includes('cmd=heatpump')) return { ok: true };
+        return { ok: true, json: async () => ({ sys: { scale: 'F' } }) };
+    }, async () => {
+        const client = new ApiClient('127.0.0.1', 80, '/control', { remote_temperature: 'remote_temperature' });
+        await client.getStatus();
+        await client.setRemoteTemperature(68);
+        const write = calls.find((url) => url.includes('remote_temperature'));
+        assert.strictEqual(new URL(write).searchParams.get('remote_temperature'), '68');
+        // Pin the actual flow-card listener as well as the API method.
+        const driverSource = require('node:fs').readFileSync('lib/baseDriver.ts', 'utf8');
+        assert.match(driverSource, /await args\.device\.apiClient\.setRemoteTemperature\(args\['remote_temperature'\]\);/);
+    });
+});

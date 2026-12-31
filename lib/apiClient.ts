@@ -248,9 +248,22 @@ export interface ApiEndpoints {
 // (observed 3.2 s success next to a >5 s timeout in diagnostics report bfbf88de, Dec 2026)
 const REQUEST_TIMEOUT_MS = 15000;
 
+// Homey temperature capabilities are Celsius; ProtoART follows the module's sys.scale.
+const TEMPERATURE_PATHS = [
+    ['heatpump', 'set_temperature'],
+    ['heatpump', 'actual_temperature'],
+    ['heatpump', 'tout'],
+    ['heatpump', 'op', 'tout'],
+    ['heatpump', 'op', 'outdoor'],
+    ['heatpump', 'op', 'tpipemid'],
+    ['sensor', 'thermometer', 'tact'],
+    ['sensor', 'external', 'temperature'],
+];
+
 class ApiClient {
     private readonly apiUrl: string;
     private readonly apiEndpoints: ApiEndpoints;
+    private temperatureScale: 'C' | 'F' = 'C';
     // set only when a module password is configured; passed to every request below
     private readonly authHeaders?: Record<string, string>
 
@@ -269,7 +282,21 @@ class ApiClient {
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
-            return await response.json() as T;
+            const status = await response.json() as T;
+            this.temperatureScale = (status as any)?.sys?.scale === 'F' ? 'F' : 'C';
+            if (this.temperatureScale === 'F') {
+                for (const path of TEMPERATURE_PATHS) {
+                    let parent: any = status;
+                    for (const key of path.slice(0, -1)) {
+                        parent = parent?.[key];
+                    }
+                    const key = path[path.length - 1];
+                    if (typeof parent?.[key] === 'number') {
+                        parent[key] = this.toCelsius(parent[key]);
+                    }
+                }
+            }
+            return status;
         } catch (error) {
             throw new Error(`failed to get status: ${error instanceof Error ? error.message : 'unknown error'}`);
         }
@@ -307,7 +334,8 @@ class ApiClient {
     }
 
     async setTemperature(temperature: number): Promise<boolean> {
-        return this.setHeatpumpParam('set_temperature', temperature);
+        const value = this.temperatureScale === 'F' ? temperature * 9 / 5 + 32 : temperature;
+        return this.setHeatpumpParam('set_temperature', value);
     }
 
     async setFanSpeed(fan_speed: any): Promise<boolean> {
@@ -323,6 +351,7 @@ class ApiClient {
     }
 
     async setRemoteTemperature(temperature: number): Promise<boolean> {
+        // The flow card uses the module's selected scale, so this value needs no Celsius conversion.
         return this.setHeatpumpParam('remote_temperature', temperature);
     }
 
@@ -387,6 +416,10 @@ class ApiClient {
         } catch (error) {
             throw new Error(`failed to restart: ${error instanceof Error ? error.message : 'unknown error'}`);
         }
+    }
+
+    toCelsius(temperature: number): number {
+        return this.temperatureScale === 'F' ? (temperature - 32) * 5 / 9 : temperature;
     }
 
     getTemperatureFromStatus(status: any): number {
