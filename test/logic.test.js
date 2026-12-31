@@ -143,7 +143,7 @@ test('ApiClient attaches the Basic header to all three request paths only when a
     const realFetch = globalThis.fetch;
     globalThis.fetch = async (url, opts) => {
         calls.push({ url: String(url), headers: (opts && opts.headers) || {} });
-        return { ok: true, json: async () => ({}) };
+        return { ok: true, json: async () => ({ sys: { scale: 'C' } }) };
     };
     try {
         const authed = new ApiClient('127.0.0.1', 80, '/control', { power: 'power' }, 'hunter2');
@@ -246,6 +246,18 @@ test('getStatus leaves Celsius temperatures unchanged', async () => {
             sensor: status.sensor.thermometer.tact,
         }, { set: 20, actual: 21, sensor: 22 });
     });
+});
+
+test('getStatus rejects missing and unknown temperature scales', async () => {
+    for (const payload of [{}, { sys: { scale: 'X' } }]) {
+        await withMockFetch(async () => ({
+            ok: true,
+            json: async () => payload,
+        }), async () => {
+            const client = new ApiClient('127.0.0.1', 80, '/control', {});
+            await assert.rejects(client.getStatus(), /unsupported temperature scale/);
+        });
+    }
 });
 
 test('setTemperature uses the latest module scale', async () => {

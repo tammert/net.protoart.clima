@@ -273,33 +273,33 @@ class ApiClient {
             }
             const status = await response.json() as T;
             const scale = (status as any)?.sys?.scale;
-            if (scale === 'F') {
-                this.moduleTemperatureScale = 'F';
-            } else {
+            if (scale === 'C') {
                 this.moduleTemperatureScale = 'C';
-            }
-            if (this.moduleTemperatureScale !== 'F') {
                 return status;
-            }
-            const heatpump = (status as any)?.heatpump;
-            const sensor = (status as any)?.sensor;
-            if (typeof heatpump?.set_temperature === 'number') {
-                heatpump.set_temperature = this.toCelsius(heatpump.set_temperature);
-            }
-            if (typeof heatpump?.actual_temperature === 'number') {
-                heatpump.actual_temperature = this.toCelsius(heatpump.actual_temperature);
-            }
-            if (typeof heatpump?.tout === 'number') {
-                heatpump.tout = this.toCelsius(heatpump.tout);
-            }
-            if (typeof heatpump?.op?.tout === 'number') {
-                heatpump.op.tout = this.toCelsius(heatpump.op.tout);
-            }
-            if (typeof sensor?.thermometer?.tact === 'number') {
-                sensor.thermometer.tact = this.toCelsius(sensor.thermometer.tact);
-            }
-            if (typeof sensor?.external?.temperature === 'number') {
-                sensor.external.temperature = this.toCelsius(sensor.external.temperature);
+            } else if (scale === 'F') {
+                this.moduleTemperatureScale = 'F';
+                const heatpump = (status as any)?.heatpump;
+                const sensor = (status as any)?.sensor;
+                if (typeof heatpump?.set_temperature === 'number') {
+                    heatpump.set_temperature = this.toCelsius(heatpump.set_temperature);
+                }
+                if (typeof heatpump?.actual_temperature === 'number') {
+                    heatpump.actual_temperature = this.toCelsius(heatpump.actual_temperature);
+                }
+                if (typeof heatpump?.tout === 'number') {
+                    heatpump.tout = this.toCelsius(heatpump.tout);
+                }
+                if (typeof heatpump?.op?.tout === 'number') {
+                    heatpump.op.tout = this.toCelsius(heatpump.op.tout);
+                }
+                if (typeof sensor?.thermometer?.tact === 'number') {
+                    sensor.thermometer.tact = this.toCelsius(sensor.thermometer.tact);
+                }
+                if (typeof sensor?.external?.temperature === 'number') {
+                    sensor.external.temperature = this.toCelsius(sensor.external.temperature);
+                }
+            } else {
+                throw new Error(`unsupported temperature scale: ${String(scale)}`);
             }
             return status;
         } catch (error) {
