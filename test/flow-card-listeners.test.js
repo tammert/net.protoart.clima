@@ -56,11 +56,11 @@ test('Panasonic preset cards have listeners with the declared dropdown arg', () 
     assert.strictEqual(presetCards, 3, 'expected exactly 3 pana_preset cards in compose');
 });
 
-test('battery/humidity lifecycle gate excludes the "-" sentinel like the write gate', () => {
+test('battery/humidity lifecycle gate excludes a missing sensor like the write gate', () => {
     const src = read('lib/baseDevice.ts');
     // Pin the exact gate that guards the addCapability block: the pre-fix gate was
     // presence-only (`if (status.sensor && status.sensor.thermometer)`), which adds
-    // battery/humidity for a '-' sentinel thermometer and never fills them.
+    // battery/humidity for a '-' thermometer with no sensor connected and never fills them.
     assert.match(src, /if \(status\.sensor && status\.sensor\.thermometer && status\.sensor\.thermometer\.name != '-'\) \{\s*\n\s*if \(!capabilities\.includes\('measure_battery'\)\)/,
-        'lifecycle gate must exclude the ESP32 "-" sentinel, matching the value-write gate below it');
+        'lifecycle gate must exclude the ESP32 "-" no-sensor value, matching the value-write gate below it');
 });

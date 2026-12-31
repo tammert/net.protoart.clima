@@ -423,7 +423,7 @@ class ApiClient {
     }
 
     getTemperatureFromStatus(status: any): number {
-        // '-' thermometer name is the no-sensor sentinel (same gate as the humidity/battery
+        // '-' thermometer name means no sensor is connected (same gate as the humidity/battery
         // path): with no sensor connected its readings are not trustworthy, fall through
         if (status.sensor && status.sensor.thermometer && status.sensor.thermometer.name != '-') {
             // != null, not truthiness: a reading of exactly 0 (°C) is valid and must not be skipped

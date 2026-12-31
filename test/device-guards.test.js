@@ -45,7 +45,7 @@ test('outside-temperature guards match each brand capture behaviour', () => {
     // ME and MHI modules report 0 outside temperature while the unit is off, so the tile
     // is only published when the unit is on or the value is non-zero; Panasonic reports a
     // real value while off (json/pana.json) and publishes unconditionally by design.
-    // Fahrenheit normalization must not turn the raw zero sentinel into a publishable non-zero value.
+    // Fahrenheit normalization must not turn a missing outside reading into a publishable non-zero value.
     assert.match(src('drivers/mitsubishi_electric/device.ts'), /status\.heatpump\.oper \|\| status\.heatpump\.tout != this\.apiClient\.toCelsius\(0\)/);
     assert.match(src('drivers/mitsubishi_heavy_industries/device.ts'), /status\.heatpump\.oper \|\| status\.heatpump\.op\.outdoor != this\.apiClient\.toCelsius\(0\)/);
     assert.doesNotMatch(src('drivers/panasonic/device.ts'), /status\.heatpump\.oper \|\|/);
