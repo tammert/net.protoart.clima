@@ -339,8 +339,7 @@ class ApiClient {
     }
 
     async setTemperature(temperature: number): Promise<boolean> {
-        const value = this.moduleTemperatureScale === 'F' ? temperature * 9 / 5 + 32 : temperature;
-        return this.setHeatpumpParam('set_temperature', value);
+        return this.setHeatpumpParam('set_temperature', this.toFahrenheit(temperature));
     }
 
     async setFanSpeed(fan_speed: any): Promise<boolean> {
@@ -421,6 +420,10 @@ class ApiClient {
         } catch (error) {
             throw new Error(`failed to restart: ${error instanceof Error ? error.message : 'unknown error'}`);
         }
+    }
+
+    toFahrenheit(temperature: number): number {
+        return this.moduleTemperatureScale === 'F' ? temperature * 9 / 5 + 32 : temperature;
     }
 
     toCelsius(temperature: number): number {

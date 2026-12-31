@@ -270,8 +270,10 @@ test('setTemperature uses the latest module scale', async () => {
     }, async () => {
         const client = new ApiClient('127.0.0.1', 80, '/control', { set_temperature: 'set_temperature' });
         await client.getStatus();
+        assert.strictEqual(client.toFahrenheit(20), 68);
         await client.setTemperature(20);
         await client.getStatus();
+        assert.strictEqual(client.toFahrenheit(20), 20);
         await client.setTemperature(20);
         assert.deepStrictEqual(
             calls.filter((url) => url.includes('cmd=heatpump')).map((url) => new URL(url).searchParams.get('set_temperature')),
