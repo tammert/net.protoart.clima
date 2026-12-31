@@ -434,8 +434,6 @@ class ApiClient {
                 return (temperature - 32) * 5 / 9;
             case 'F':
                 return temperature * 9 / 5 + 32;
-            default:
-                return (temperature - 32) * 5 / 9;
         }
     }
 
